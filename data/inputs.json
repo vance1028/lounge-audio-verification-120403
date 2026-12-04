@@ -1,0 +1,138 @@
+{
+  "zones": [
+    {
+      "id": "west",
+      "outputs": [
+        "wL",
+        "wR"
+      ],
+      "neighbors": [
+        "east"
+      ],
+      "calMic": {
+        "mode": "mono",
+        "boot": "c2"
+      }
+    },
+    {
+      "id": "east",
+      "outputs": [
+        "eL",
+        "eR"
+      ],
+      "neighbors": [
+        "west"
+      ],
+      "calMic": {
+        "mode": "stereo-separated",
+        "boot": "r4"
+      }
+    }
+  ],
+  "radiators": [
+    {
+      "id": "BX5",
+      "zone": "west",
+      "mode": "legacy-offset",
+      "boot": "d2"
+    },
+    {
+      "id": "BX8",
+      "zone": "east",
+      "mode": "rtp-map",
+      "boot": "b7"
+    }
+  ],
+  "programWindows": [
+    {
+      "zone": "west",
+      "range": [
+        40,
+        140
+      ]
+    },
+    {
+      "zone": "east",
+      "range": [
+        112,
+        205
+      ]
+    }
+  ],
+  "testWindows": [
+    {
+      "zone": "west",
+      "range": [
+        130,
+        220
+      ]
+    },
+    {
+      "zone": "east",
+      "range": [
+        44,
+        154
+      ]
+    }
+  ],
+  "clockMaps": [
+    {
+      "zone": "east",
+      "boot": "b7",
+      "sampleAt": 4294967288,
+      "elapsedUsec": [
+        1204,
+        1208
+      ],
+      "outputRoute": "eL"
+    },
+    {
+      "zone": "east",
+      "boot": "b8",
+      "sampleAt": 3,
+      "elapsedUsec": [
+        1388,
+        1488
+      ],
+      "outputRoute": "eL"
+    }
+  ],
+  "sources": [
+    {
+      "id": "chirp",
+      "file": "assets/chirp.wav",
+      "capture": "assets/delayed-chirp.wav"
+    },
+    {
+      "id": "ping",
+      "file": "assets/ping.wav",
+      "capture": "assets/combined.wav"
+    }
+  ],
+  "rtp": [
+    {
+      "boot": "b7",
+      "hex": "8060ffffffffff985ac20b270014fffd0011ffdc"
+    },
+    {
+      "boot": "b7",
+      "hex": "80600000ffffff9c5ac20b2700210000ffda001b"
+    },
+    {
+      "boot": "b8",
+      "hex": "80600000000000035ac20b270010003affbf0044"
+    },
+    {
+      "boot": "v6",
+      "hex": "80600016000000035ac20b280045001fffca0064"
+    },
+    {
+      "boot": "v6",
+      "hex": "806000180000000b5ac20b280047001cffe70063"
+    },
+    {
+      "boot": "v6",
+      "hex": "80600017000000075ac20b2800440010ffe30064"
+    }
+  ]
+}
