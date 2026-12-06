@@ -1,0 +1,11 @@
+{
+  "wiring": {
+    "west": "normal",
+    "east": "normal"
+  },
+  "receivers": {
+    "west": "c2",
+    "east": "r4"
+  },
+  "notes": ""
+}

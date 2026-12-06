@@ -1,0 +1,23 @@
+{
+  "id": "east-restart-congestion",
+  "title": "东区通道重启 + 链路挤占：保播报节拍并安排重启后独立参考",
+  "description": "58ms 盒重启 b7→b8（序号重用、clock-map 区间放宽到 100us，中断窗 58–70ms）；95–125ms 链路挤占覆盖 112ms 播报起点。调度把双路参考放到 72–78ms（重启结束后、挤占前），播报节拍保持 112ms 不变并完整送达。期望 pass（b8 宽区间仍在容差内）。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 100, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "restart": { "atMs": 58, "boot": "b8", "durationMs": 12 },
+      "congestion": { "startMs": 95, "endMs": 125, "addedDelayUs": 8000 },
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1200, "jitterUs": 100, "reorder": true, "reorderWindowMs": 6, "seed": 202 },
+      "program": { "id": "east-program-commit", "clip": "ann-3" },
+      "references": [
+        { "id": "east-postrestart-L", "clip": "chirp", "route": "eL", "group": "pair", "earliestMs": 72 },
+        { "id": "east-postrestart-R", "clip": "ping", "route": "eR", "group": "pair", "earliestMs": 72 }
+      ]
+    }
+  }
+}

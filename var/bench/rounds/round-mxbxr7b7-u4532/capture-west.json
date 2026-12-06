@@ -1,0 +1,27 @@
+{
+  "kind": "capture-session",
+  "zone": "west",
+  "receiver": {
+    "id": "c2",
+    "mode": "mono",
+    "boot": "c2"
+  },
+  "receivedTaps": 348,
+  "placements": 1392,
+  "decodeErrors": 0,
+  "timelineSamples": 2656,
+  "originBenchUs": 97210081790,
+  "tracks": [
+    {
+      "id": "mono",
+      "file": "capture-west-mono.wav",
+      "wavPath": "/workspace/var/bench/rounds/round-mxbxr7b7-u4532/capture-west-mono.wav",
+      "rms": 1508.54,
+      "frameAt": [
+        97210081760,
+        97210081820
+      ]
+    }
+  ],
+  "finalizedAtIso": "2026-12-06T14:27:32.252Z"
+}

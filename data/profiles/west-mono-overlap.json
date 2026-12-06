@@ -1,0 +1,22 @@
+{
+  "id": "west-mono-overlap",
+  "title": "西区旧单通道同快照叠加：歧义不可签",
+  "description": "刻意把 chirp/ping 两个参考放在同一时刻经 mono c2 叠加（allowMonoOverlay），复现 assets/combined.wav 式条件：相关峰竞争、不能唯一签验。期望 ambiguous，并建议分时逐路或更换分离回采端。",
+  "zoneOrder": ["west"],
+  "timeScale": 1,
+  "zones": {
+    "west": {
+      "box": { "kind": "legacy-offset", "boot": "d2", "playoutDelaySamples": 16 },
+      "receiver": { "id": "c2", "mode": "mono", "boot": "c2", "clockWidthUs": 60 },
+      "wiring": "normal",
+      "allowMonoOverlay": true,
+      "acoustic": { "delaySamples": { "wL": 2, "wR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 500, "jitterUs": 60, "seed": 401 },
+      "program": { "id": "west-program-1", "clip": "ann-2" },
+      "references": [
+        { "id": "west-overlap-L", "clip": "chirp", "route": "wL", "group": "overlay" },
+        { "id": "west-overlap-R", "clip": "ping", "route": "wR", "group": "overlay" }
+      ]
+    }
+  }
+}

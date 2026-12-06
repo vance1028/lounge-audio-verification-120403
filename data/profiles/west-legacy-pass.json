@@ -1,0 +1,22 @@
+{
+  "id": "west-legacy-pass",
+  "title": "西区老盒 BX5 + 单通道 c2：逐路探针并复用换盒前基线",
+  "description": "西区设备未随东区换盒变动：mono 回采把 wL/wR 参考拆成两个分时独立探针（130ms 与 146ms），老盒只给采样日志本机起点；接线归属由 data/records/west-baseline 的合格原始见证证明，本轮新鲜回采佐证片段到达。期望 pass-reused / 可交付。",
+  "zoneOrder": ["west"],
+  "timeScale": 1,
+  "zones": {
+    "west": {
+      "box": { "kind": "legacy-offset", "boot": "d2", "playoutDelaySamples": 16 },
+      "receiver": { "id": "c2", "mode": "mono", "boot": "c2", "clockWidthUs": 60 },
+      "wiring": "normal",
+      "reuse": ["west-baseline-LR"],
+      "acoustic": { "delaySamples": { "wL": 2, "wR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 600, "jitterUs": 80, "seed": 301 },
+      "program": { "id": "west-program-1", "clip": "ann-2" },
+      "references": [
+        { "id": "west-probe-L", "clip": "m-wL", "route": "wL" },
+        { "id": "west-probe-R", "clip": "m-wR", "route": "wR" }
+      ]
+    }
+  }
+}

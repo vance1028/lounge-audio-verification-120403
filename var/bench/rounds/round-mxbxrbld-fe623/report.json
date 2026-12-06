@@ -1,0 +1,661 @@
+{
+  "id": "round-mxbxrbld-fe623",
+  "createdAt": "2026-12-06T14:27:37.201Z",
+  "profileId": "west-mono-overlap",
+  "title": "西区旧单通道同快照叠加：歧义不可签",
+  "description": "刻意把 chirp/ping 两个参考放在同一时刻经 mono c2 叠加（allowMonoOverlay），复现 assets/combined.wav 式条件：相关峰竞争、不能唯一签验。期望 ambiguous，并建议分时逐路或更换分离回采端。",
+  "status": "completed",
+  "timeScale": 1,
+  "zoneOrder": [
+    "west"
+  ],
+  "phases": [
+    {
+      "zone": "west",
+      "phaseIndex": 0,
+      "title": "west 服务区",
+      "status": "completed",
+      "captureState": "complete",
+      "manifest": {
+        "outputs": [
+          "wL",
+          "wR"
+        ],
+        "neighbors": [
+          "east"
+        ],
+        "calMic": {
+          "mode": "mono",
+          "boot": "c2"
+        },
+        "radiator": {
+          "id": "BX5",
+          "mode": "legacy-offset",
+          "boot": "d2"
+        }
+      },
+      "wiring": "normal",
+      "schedule": {
+        "zone": "west",
+        "testWindow": [
+          130,
+          220
+        ],
+        "programWindow": [
+          40,
+          140
+        ],
+        "events": [
+          {
+            "kind": "program",
+            "id": "west-program-1",
+            "zone": "west",
+            "clipId": "ann-2",
+            "route": null,
+            "startMs": 40,
+            "endMs": 115,
+            "window": [
+              40,
+              140
+            ],
+            "committed": true
+          },
+          {
+            "kind": "reference",
+            "id": "west-overlap-L",
+            "zone": "west",
+            "clipId": "chirp",
+            "route": "wL",
+            "group": "overlay",
+            "startMs": 130,
+            "endMs": 136,
+            "window": [
+              130,
+              220
+            ],
+            "receiverMode": "mono",
+            "simultaneous": true,
+            "committed": false
+          },
+          {
+            "kind": "reference",
+            "id": "west-overlap-R",
+            "zone": "west",
+            "clipId": "ping",
+            "route": "wR",
+            "group": "overlay",
+            "startMs": 130,
+            "endMs": 136,
+            "window": [
+              130,
+              220
+            ],
+            "receiverMode": "mono",
+            "simultaneous": true,
+            "committed": false
+          }
+        ],
+        "decisions": {
+          "zone": "west",
+          "receiverMode": "mono",
+          "preservedBeats": [
+            {
+              "id": "west-program-1",
+              "clipId": "ann-2",
+              "startMs": 40,
+              "endMs": 115,
+              "window": [
+                40,
+                140
+              ],
+              "reason": "已受理的真实播报段，窗口内节拍优先于参考测试"
+            }
+          ],
+          "scheduledReferences": [
+            {
+              "refId": "west-overlap-L",
+              "clipId": "chirp",
+              "route": "wL",
+              "group": "overlay",
+              "startMs": 130,
+              "endMs": 136,
+              "isolation": "simultaneous-isolated"
+            },
+            {
+              "refId": "west-overlap-R",
+              "clipId": "ping",
+              "route": "wR",
+              "group": "overlay",
+              "startMs": 130,
+              "endMs": 136,
+              "isolation": "simultaneous-isolated"
+            }
+          ],
+          "reusedWitnesses": [],
+          "deferredReferences": [],
+          "avoidedOverlaps": [],
+          "outageAvoidance": [],
+          "notes": [
+            "配置 allowMonoOverlay：mono 回采端 c2 的同组参考将叠加，预期只能得到歧义判定，需后续独立机会",
+            "配置 allowMonoOverlay：mono 回采端 c2 的同组参考将叠加，预期只能得到歧义判定，需后续独立机会"
+          ]
+        }
+      },
+      "decisionLines": [
+        "保住播报节拍 west-program-1：40–115ms（窗口 40–140ms）优先送出",
+        "安排参考 west-overlap-L（chirp→wL）@130ms，隔离方式 simultaneous-isolated",
+        "安排参考 west-overlap-R（ping→wR）@130ms，隔离方式 simultaneous-isolated",
+        "注意：配置 allowMonoOverlay：mono 回采端 c2 的同组参考将叠加，预期只能得到歧义判定，需后续独立机会",
+        "注意：配置 allowMonoOverlay：mono 回采端 c2 的同组参考将叠加，预期只能得到歧义判定，需后续独立机会"
+      ],
+      "timing": {
+        "timeScale": 1,
+        "timelineSamples": 2656,
+        "originBenchUs": 97215634188,
+        "restart": null,
+        "congestion": null
+      },
+      "endpoints": {
+        "boxRtp": 40912,
+        "captureTap": 53485,
+        "link": 37399,
+        "clockMap": 43261
+      },
+      "transport": {
+        "link": {
+          "received": 174,
+          "forwarded": 174,
+          "dropped": 0,
+          "delayed": 174,
+          "reordered": 0,
+          "congestionHits": 0
+        },
+        "linkCfg": {
+          "delayUs": 500,
+          "jitterUs": 60,
+          "lossRate": 0,
+          "seed": 401,
+          "dropKeys": [],
+          "reorder": {
+            "enabled": false
+          },
+          "congestion": null,
+          "timeScale": 1
+        },
+        "receipts": [
+          {
+            "kind": "sender-accepted",
+            "at": "send",
+            "count": 174,
+            "note": "发送端已把 RTP 交本机 UDP 栈"
+          },
+          {
+            "kind": "link-forwarded",
+            "at": "network",
+            "count": 174,
+            "dropped": 0,
+            "note": "链路代理转发/丢弃统计"
+          },
+          {
+            "kind": "box-received",
+            "at": "box",
+            "count": 174,
+            "decodeErrors": 0,
+            "note": "控制盒收到 RTP（接入无报错仅代表传输）"
+          },
+          {
+            "kind": "box-rendered-taps",
+            "at": "box-output",
+            "count": 324,
+            "note": "盒端渲染并发出输出抽头"
+          },
+          {
+            "kind": "capture-finalized",
+            "at": "capture",
+            "count": 324,
+            "note": "回采端完成 WAV 落盘"
+          }
+        ],
+        "streams": [
+          {
+            "streamId": "d2:1827638772",
+            "eventId": "west-program-1",
+            "kind": "program",
+            "clipId": "ann-2",
+            "boot": "d2",
+            "ssrc": 1827638772,
+            "routes": [
+              "wL",
+              "wR"
+            ],
+            "tracker": {
+              "seen": 150,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 0,
+              "maxReorderDistance": 0,
+              "arrivalGaps": [],
+              "arrivalReordered": 0
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          },
+          {
+            "streamId": "d2:1133682868",
+            "eventId": "west-overlap-L",
+            "kind": "reference",
+            "clipId": "chirp",
+            "boot": "d2",
+            "ssrc": 1133682868,
+            "routes": [
+              "wL"
+            ],
+            "tracker": {
+              "seen": 12,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 0,
+              "maxReorderDistance": 0,
+              "arrivalGaps": [],
+              "arrivalReordered": 0
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          },
+          {
+            "streamId": "d2:697464774",
+            "eventId": "west-overlap-R",
+            "kind": "reference",
+            "clipId": "ping",
+            "boot": "d2",
+            "ssrc": 697464774,
+            "routes": [
+              "wR"
+            ],
+            "tracker": {
+              "seen": 12,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 0,
+              "maxReorderDistance": 0,
+              "arrivalGaps": [],
+              "arrivalReordered": 0
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          }
+        ]
+      },
+      "clock": {
+        "basis": "legacy-log",
+        "maps": [],
+        "mapsReceivedOverUdp": 0,
+        "legacyOrigins": [
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wL",
+            "ssrc": 1827638772,
+            "localSample": 0,
+            "sampleAt": 320
+          },
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wR",
+            "ssrc": 1827638772,
+            "localSample": 0,
+            "sampleAt": 320
+          },
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wL",
+            "ssrc": 1133682868,
+            "localSample": 0,
+            "sampleAt": 1040
+          },
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wR",
+            "ssrc": 697464774,
+            "localSample": 0,
+            "sampleAt": 1040
+          }
+        ],
+        "legacyLogPath": "/workspace/var/bench/rounds/round-mxbxrbld-fe623/legacy-samples-west.jsonl",
+        "rtpLogPath": "/workspace/var/bench/rounds/round-mxbxrbld-fe623/rtp-west.jsonl",
+        "epochs": [
+          {
+            "boot": "capture:mono",
+            "source": "capture-frameAt",
+            "intervalUs": [
+              97215634158,
+              97215634218
+            ],
+            "widthUs": 60,
+            "trust": "trusted",
+            "trackId": "mono"
+          }
+        ],
+        "gate": {
+          "passed": false,
+          "commonTimeUsable": false,
+          "maxWidthUs": 60
+        },
+        "note": "老设备无网络时钟映射，仅有采样日志本机起点"
+      },
+      "capture": {
+        "kind": "capture-session",
+        "zone": "west",
+        "receiver": {
+          "id": "c2",
+          "mode": "mono",
+          "boot": "c2"
+        },
+        "receivedTaps": 324,
+        "placements": 1296,
+        "decodeErrors": 0,
+        "timelineSamples": 2656,
+        "originBenchUs": 97215634188,
+        "tracks": [
+          {
+            "id": "mono",
+            "file": "capture-west-mono.wav",
+            "wavPath": "/workspace/var/bench/rounds/round-mxbxrbld-fe623/capture-west-mono.wav",
+            "rms": 1178.75,
+            "frameAt": [
+              97215634158,
+              97215634218
+            ]
+          }
+        ],
+        "finalizedAtIso": "2026-12-06T14:27:37.654Z"
+      },
+      "deviceEvents": [
+        {
+          "type": "stream-open",
+          "boot": "d2",
+          "ssrc": 1827638772,
+          "routes": [
+            "wL",
+            "wR"
+          ]
+        },
+        {
+          "type": "stream-open",
+          "boot": "d2",
+          "ssrc": 1133682868,
+          "routes": [
+            "wL"
+          ]
+        },
+        {
+          "type": "stream-open",
+          "boot": "d2",
+          "ssrc": 697464774,
+          "routes": [
+            "wR"
+          ]
+        },
+        {
+          "type": "stream-settle",
+          "boot": "d2",
+          "ssrc": 1133682868,
+          "emittedFrames": 12,
+          "late": 0
+        },
+        {
+          "type": "stream-settle",
+          "boot": "d2",
+          "ssrc": 697464774,
+          "emittedFrames": 12,
+          "late": 0
+        }
+      ],
+      "artifacts": [
+        "/workspace/var/bench/rounds/round-mxbxrbld-fe623/capture-west-mono.wav",
+        "/workspace/var/bench/rounds/round-mxbxrbld-fe623/capture-west.json",
+        "/workspace/var/bench/rounds/round-mxbxrbld-fe623/legacy-samples-west.jsonl",
+        "/workspace/var/bench/rounds/round-mxbxrbld-fe623/rtp-west.jsonl"
+      ],
+      "reuseCoverage": [],
+      "pairDiagnosis": {
+        "zone": "west",
+        "category": "ambiguous",
+        "classification": "ambiguous",
+        "deliverable": false,
+        "summary": "west 区存在多个有效匹配/叠加，不能唯一签验，需独立参考机会",
+        "findings": [],
+        "actions": [
+          "安排独立的分时逐路参考机会，或使用可同时隔离两个参考信号的回采端"
+        ],
+        "matches": [
+          {
+            "markerId": "west-overlap-L",
+            "clipId": "chirp",
+            "intendedRoute": "wL",
+            "group": "overlay",
+            "startMs": 130,
+            "tracks": {
+              "mono": {
+                "lag": 1058,
+                "score": 0.862,
+                "gain": 1.1231,
+                "unique": true,
+                "verdict": "unique",
+                "margin": 0.463,
+                "secondScore": 0.399
+              }
+            }
+          },
+          {
+            "markerId": "west-overlap-R",
+            "clipId": "ping",
+            "intendedRoute": "wR",
+            "group": "overlay",
+            "startMs": 130,
+            "tracks": {
+              "mono": {
+                "lag": 1059,
+                "score": 0.62,
+                "gain": 1.3226,
+                "unique": false,
+                "verdict": "weak",
+                "margin": 0.075,
+                "secondScore": 0.545
+              }
+            }
+          }
+        ],
+        "mapping": {},
+        "mixMatrix": {
+          "mono": {
+            "sources": [
+              "chirp",
+              "ping"
+            ],
+            "routes": [
+              "wL",
+              "wR"
+            ],
+            "lags": [
+              1058,
+              1059
+            ],
+            "coefficients": [
+              0.985,
+              0.951
+            ],
+            "residualRatio": 0.9211
+          }
+        },
+        "missingRoute": null,
+        "ambiguousReasons": [
+          "参考 west-overlap-R（ping）在 mono 的最佳 r=0.62 且有竞争峰 (lag1040:r0.545、lag381:r0.403)，不能唯一签验",
+          "单通道快照中两个参考信号叠加，相关峰可由多种来源/错位解释"
+        ],
+        "deviation": {
+          "estimateSamples": 1,
+          "estimateUs": 125,
+          "intervalUs": [
+            65,
+            185
+          ],
+          "mapIntervalUs": null,
+          "perRoute": [
+            {
+              "route": "wL",
+              "trackId": "mono",
+              "lag": 1058,
+              "score": 0.8624889526845336,
+              "pathDelaySamples": 18,
+              "delayIntervalUs": [
+                2220,
+                2280
+              ],
+              "frameAt": [
+                97215634158,
+                97215634218
+              ]
+            },
+            {
+              "route": "wR",
+              "trackId": "mono",
+              "lag": 1059,
+              "score": 0.6199398777762454,
+              "pathDelaySamples": 19,
+              "delayIntervalUs": [
+                2345,
+                2405
+              ],
+              "frameAt": [
+                97215634158,
+                97215634218
+              ]
+            }
+          ],
+          "withinTolerance": true
+        },
+        "clockGate": {
+          "passed": false,
+          "commonTimeUsable": false,
+          "maxWidthUs": 60
+        },
+        "clock": {
+          "basis": "legacy-log",
+          "epochs": [
+            {
+              "boot": "capture:mono",
+              "source": "capture-frameAt",
+              "intervalUs": [
+                97215634158,
+                97215634218
+              ],
+              "widthUs": 60,
+              "trust": "trusted",
+              "trackId": "mono"
+            }
+          ],
+          "maxWidthUs": 60,
+          "commonTimeUsable": false,
+          "mapCount": 0,
+          "note": "老设备无网络时钟映射，仅有采样日志本机起点"
+        },
+        "gaps": [],
+        "programChecks": [
+          {
+            "eventId": "west-program-1",
+            "clipId": "ann-2",
+            "startMs": 40,
+            "endMs": 115,
+            "perTrack": [
+              {
+                "trackId": "mono",
+                "lag": 338,
+                "score": 1,
+                "gain": 2,
+                "unique": true,
+                "verdict": "unique"
+              }
+            ],
+            "best": {
+              "trackId": "mono",
+              "lag": 338,
+              "score": 1,
+              "gain": 2,
+              "unique": true,
+              "verdict": "unique"
+            },
+            "delivered": true,
+            "coverage": {
+              "coverage": 1,
+              "missingChunks": []
+            }
+          }
+        ],
+        "evidenceGate": {
+          "realCapture": true,
+          "transportReceiptsOnly": false,
+          "note": "结论仅基于回采音频匹配与时钟记录；sender/box 回执只证明传输被受理"
+        },
+        "reuse": []
+      }
+    }
+  ],
+  "decision": {
+    "preservedBeats": [
+      {
+        "id": "west-program-1",
+        "clipId": "ann-2",
+        "startMs": 40,
+        "endMs": 115,
+        "window": [
+          40,
+          140
+        ],
+        "reason": "已受理的真实播报段，窗口内节拍优先于参考测试",
+        "zone": "west"
+      }
+    ],
+    "scheduledReferences": [
+      {
+        "refId": "west-overlap-L",
+        "clipId": "chirp",
+        "route": "wL",
+        "group": "overlay",
+        "startMs": 130,
+        "endMs": 136,
+        "isolation": "simultaneous-isolated",
+        "zone": "west"
+      },
+      {
+        "refId": "west-overlap-R",
+        "clipId": "ping",
+        "route": "wR",
+        "group": "overlay",
+        "startMs": 130,
+        "endMs": 136,
+        "isolation": "simultaneous-isolated",
+        "zone": "west"
+      }
+    ],
+    "reusedWitnesses": [],
+    "deferredReferences": [],
+    "lines": [
+      "[west] 保住播报节拍 west-program-1：40–115ms（窗口 40–140ms）优先送出",
+      "[west] 安排参考 west-overlap-L（chirp→wL）@130ms，隔离方式 simultaneous-isolated",
+      "[west] 安排参考 west-overlap-R（ping→wR）@130ms，隔离方式 simultaneous-isolated",
+      "[west] 注意：配置 allowMonoOverlay：mono 回采端 c2 的同组参考将叠加，预期只能得到歧义判定，需后续独立机会",
+      "[west] 注意：配置 allowMonoOverlay：mono 回采端 c2 的同组参考将叠加，预期只能得到歧义判定，需后续独立机会"
+    ]
+  },
+  "acceptance": {
+    "deliverable": false,
+    "basis": []
+  }
+}

@@ -7,8 +7,16 @@
     "node": ">=22.14.0 <23"
   },
   "scripts": {
-    "build": "node --check scripts/catalog.mjs",
+    "build": "node scripts/check-syntax.mjs",
     "inspect": "node scripts/catalog.mjs",
+    "baseline": "node scripts/make-baseline.mjs",
+    "seed": "node src/cli.mjs seed",
+    "profiles": "node src/cli.mjs profiles",
+    "demo": "node src/cli.mjs demo --all",
+    "demo:fast": "node src/cli.mjs demo --all --timeScale 0.05",
+    "query": "node src/cli.mjs query",
+    "start": "node src/cli.mjs serve",
+    "serve": "node src/cli.mjs serve",
     "test": "node --test"
   }
 }

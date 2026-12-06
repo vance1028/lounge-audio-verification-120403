@@ -1,0 +1,617 @@
+{
+  "createdAt": "2026-12-06T14:27:31.550Z",
+  "witnesses": [
+    {
+      "id": "seed-rtp-b7-wrap",
+      "kind": "seed-rtp",
+      "zone": "east",
+      "title": "种子 RTP：b7 序号 65535→0 回绕记录",
+      "path": "/workspace/data/inputs.json",
+      "tags": [
+        "seed",
+        "rtp-wrap",
+        "b7"
+      ],
+      "facts": {
+        "wrap": {
+          "description": "b7 同 boot 内序号 65535→0 自然回绕，timestamp +4",
+          "from": {
+            "index": 0,
+            "boot": "b7",
+            "len": 20,
+            "seq": 65535,
+            "ts": 4294967192,
+            "ssrc": 1522666279,
+            "marker": false,
+            "samples": [
+              20,
+              -3,
+              17,
+              -36
+            ]
+          },
+          "to": {
+            "index": 1,
+            "boot": "b7",
+            "len": 20,
+            "seq": 0,
+            "ts": 4294967196,
+            "ssrc": 1522666279,
+            "marker": false,
+            "samples": [
+              33,
+              0,
+              -38,
+              27
+            ]
+          },
+          "seqWrap": true,
+          "tsDelta": 4,
+          "sameSsrc": true
+        }
+      },
+      "coversClips": [],
+      "sha256": "c17e4adc7c323c856f109727cf6e1cc06422761247be1ed72ceffb5ca40839a1",
+      "bytes": 2187,
+      "createdAt": "2026-12-06T14:35:02.119Z"
+    },
+    {
+      "id": "seed-rtp-b8-restart",
+      "kind": "seed-rtp",
+      "zone": "east",
+      "title": "种子 RTP：b8 重启后序号重用（seq=0,ts=3）",
+      "path": "/workspace/data/inputs.json",
+      "tags": [
+        "seed",
+        "restart-reuse",
+        "b8"
+      ],
+      "facts": {
+        "restart": {
+          "description": "b8 为重启后新 boot：序号重用为 0，timestamp=3 与 clockMap sampleAt=3 对齐",
+          "packet": {
+            "index": 2,
+            "boot": "b8",
+            "len": 20,
+            "seq": 0,
+            "ts": 3,
+            "ssrc": 1522666279,
+            "marker": false,
+            "samples": [
+              16,
+              58,
+              -65,
+              68
+            ]
+          },
+          "mapSampleAt": 3,
+          "seqReused": true,
+          "tsMatchesMap": true,
+          "differentBootFromB7": true
+        }
+      },
+      "coversClips": [],
+      "sha256": "c17e4adc7c323c856f109727cf6e1cc06422761247be1ed72ceffb5ca40839a1",
+      "bytes": 2187,
+      "createdAt": "2026-12-06T14:35:02.122Z"
+    },
+    {
+      "id": "seed-rtp-v6-reorder",
+      "kind": "seed-rtp",
+      "zone": "*",
+      "title": "种子 RTP：v6 同端口双流与局部重排 22,24,23",
+      "path": "/workspace/data/inputs.json",
+      "tags": [
+        "seed",
+        "reorder",
+        "interleaved"
+      ],
+      "facts": {
+        "reorder": {
+          "description": "v6 同一 SSRC 三帧到达顺序 seq 22,24,23（局部重排），ts 3,11,7 仍按 4 递增",
+          "arrivalSeqs": [
+            22,
+            24,
+            23
+          ],
+          "arrivalTs": [
+            3,
+            11,
+            7
+          ],
+          "reordered": true,
+          "tsMonotonicBySeq": [
+            3,
+            7,
+            11
+          ]
+        },
+        "interleaved": {
+          "description": "两个 SSRC（…27 与 …28）的流在同一本地端口交错",
+          "ssrcs": [
+            "0x5ac20b27",
+            "0x5ac20b28"
+          ]
+        }
+      },
+      "coversClips": [],
+      "sha256": "c17e4adc7c323c856f109727cf6e1cc06422761247be1ed72ceffb5ca40839a1",
+      "bytes": 2187,
+      "createdAt": "2026-12-06T14:35:02.129Z"
+    },
+    {
+      "id": "seed-clock-map-b7",
+      "kind": "clock-map",
+      "zone": "east",
+      "title": "种子时钟映射 b7（sampleAt=0xFFFFFFF8，区间 4us，route=eL）",
+      "path": "/workspace/data/inputs.json",
+      "tags": [
+        "seed",
+        "clock-map",
+        "b7",
+        "trusted"
+      ],
+      "facts": {
+        "map": {
+          "zone": "east",
+          "boot": "b7",
+          "sampleAt": 4294967288,
+          "elapsedUsec": [
+            1204,
+            1208
+          ],
+          "outputRoute": "eL",
+          "widthUs": 4,
+          "trust": "trusted",
+          "resolvedSampleNearB7": 4294967288,
+          "nearB7PacketTs": 4294967192
+        }
+      },
+      "coversClips": [],
+      "sha256": "c17e4adc7c323c856f109727cf6e1cc06422761247be1ed72ceffb5ca40839a1",
+      "bytes": 2187,
+      "createdAt": "2026-12-06T14:35:02.140Z"
+    },
+    {
+      "id": "seed-clock-map-b8",
+      "kind": "clock-map",
+      "zone": "east",
+      "title": "种子时钟映射 b8（sampleAt=3，区间 100us，route=eL）",
+      "path": "/workspace/data/inputs.json",
+      "tags": [
+        "seed",
+        "clock-map",
+        "b8",
+        "wide"
+      ],
+      "facts": {
+        "map": {
+          "zone": "east",
+          "boot": "b8",
+          "sampleAt": 3,
+          "elapsedUsec": [
+            1388,
+            1488
+          ],
+          "outputRoute": "eL",
+          "widthUs": 100,
+          "trust": "wide",
+          "resolvedSampleNearB7": 4294967299,
+          "nearB7PacketTs": null
+        }
+      },
+      "coversClips": [],
+      "sha256": "c17e4adc7c323c856f109727cf6e1cc06422761247be1ed72ceffb5ca40839a1",
+      "bytes": 2187,
+      "createdAt": "2026-12-06T14:35:02.145Z"
+    },
+    {
+      "id": "seed-audio-chirp-clean",
+      "kind": "raw-capture",
+      "zone": "*",
+      "title": "原始记录：chirp 干净延迟回采（lag=17, r=0.999）",
+      "path": "/workspace/assets/delayed-chirp.wav",
+      "sourcePath": "/workspace/assets/chirp.wav",
+      "tags": [
+        "seed",
+        "clean-match",
+        "global-reference",
+        "延迟比对"
+      ],
+      "facts": {
+        "best": {
+          "lag": 17,
+          "score": 0.999,
+          "gain": 1,
+          "unique": true,
+          "verdict": "unique",
+          "margin": 0.999
+        },
+        "peaks": [
+          {
+            "lag": 17,
+            "score": 0.999
+          }
+        ],
+        "sourceFile": "assets/chirp.wav",
+        "captureFile": "assets/delayed-chirp.wav"
+      },
+      "coversClips": [
+        "chirp"
+      ],
+      "coversRoutes": [
+        "wL",
+        "wR",
+        "eL",
+        "eR"
+      ],
+      "sha256": "c46c7f64111ec28feb3f9ebc65e255dd1e6f70e09b2bf81c0e51cd239906958a",
+      "bytes": 196,
+      "createdAt": "2026-12-06T14:35:02.155Z"
+    },
+    {
+      "id": "seed-audio-ping-overlay",
+      "kind": "raw-capture",
+      "zone": "*",
+      "title": "原始记录：ping+chirp 单通道叠加（多竞争峰，不可直接签验）",
+      "path": "/workspace/assets/combined.wav",
+      "sourcePath": "/workspace/assets/ping.wav",
+      "tags": [
+        "seed",
+        "mono-overlay",
+        "ambiguous-example",
+        "global-reference"
+      ],
+      "facts": {
+        "best": {
+          "lag": 30,
+          "score": 0.55,
+          "gain": 0.936,
+          "unique": false,
+          "verdict": "weak",
+          "margin": 0.074
+        },
+        "peaks": [
+          {
+            "lag": 30,
+            "score": 0.55
+          },
+          {
+            "lag": 48,
+            "score": 0.476
+          },
+          {
+            "lag": 67,
+            "score": 0.427
+          },
+          {
+            "lag": -17,
+            "score": 0.39
+          }
+        ],
+        "sourceFile": "assets/ping.wav",
+        "captureFile": "assets/combined.wav"
+      },
+      "coversClips": [
+        "ping",
+        "chirp"
+      ],
+      "coversRoutes": [
+        "wL",
+        "wR",
+        "eL",
+        "eR"
+      ],
+      "sha256": "49d4493b15af6559f5a7f25578722608b0f48707b7487072bc7e9f17f0128f78",
+      "bytes": 228,
+      "createdAt": "2026-12-06T14:35:02.161Z"
+    },
+    {
+      "id": "west-baseline-LR",
+      "kind": "baseline-pair",
+      "zone": "west",
+      "title": "西区 BX5(legacy-offset,d2) + 单通道校准麦 c2：换盒前左右逐路接线原始记录",
+      "path": "/workspace/data/records/west-baseline/baseline-manifest.json",
+      "tags": [
+        "baseline",
+        "pre-replacement",
+        "west",
+        "BX5",
+        "c2"
+      ],
+      "facts": {
+        "records": [
+          {
+            "route": "wL",
+            "clipId": "m-wL",
+            "clipSeed": 11,
+            "capture": "west-wL-probe.wav",
+            "expectedLag": 20,
+            "match": {
+              "lag": 20,
+              "score": 0.9999,
+              "unique": true
+            }
+          },
+          {
+            "route": "wR",
+            "clipId": "m-wR",
+            "clipSeed": 23,
+            "capture": "west-wR-probe.wav",
+            "expectedLag": 21,
+            "match": {
+              "lag": 21,
+              "score": 1,
+              "unique": true
+            }
+          }
+        ],
+        "conclusion": "pass",
+        "methodology": "mono 回采端每次只开放一路参考探针；盒端采样日志给出该 route 本机起点，DSP 唯一峰确认实送"
+      },
+      "coversClips": [
+        "m-wL",
+        "m-wR"
+      ],
+      "coversRoutes": [
+        "wL",
+        "wR"
+      ],
+      "deviceBoots": {
+        "box": "d2",
+        "receiver": "c2"
+      },
+      "labels": [
+        "wL",
+        "wR"
+      ],
+      "reusable": true,
+      "note": "west 区在 BX5/d2 与 c2 不变、标签不变前提下的左右接线归属证明；不含东区换盒后验收事实",
+      "sha256": "f24697c2f8cfc753f097b6b97e057c712b71b9af150fc989f0375b99c9208c31",
+      "bytes": 1356,
+      "createdAt": "2026-12-06T14:35:02.171Z"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "round-mxbxr7b7-u4532",
+      "createdAt": "2026-12-06T14:27:31.651Z",
+      "profileId": "dual-staged",
+      "title": "值班台一轮：先开放西区（复用基线），再开放东区（新盒双路）",
+      "status": "completed",
+      "zoneOrder": [
+        "west",
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "west",
+          "category": "pass-reused",
+          "deliverable": true
+        },
+        {
+          "zone": "east",
+          "category": "pass",
+          "deliverable": true
+        }
+      ],
+      "deliverable": true
+    },
+    {
+      "id": "round-mxbxr83h-nc484",
+      "createdAt": "2026-12-06T14:27:32.669Z",
+      "profileId": "east-clock-untrusted",
+      "title": "东区时钟参考过宽，不能给唯一合格结果",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "clock-insufficient",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxr8et-qw19y",
+      "createdAt": "2026-12-06T14:27:33.078Z",
+      "profileId": "east-crosstalk",
+      "title": "东区双路串音",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "crosstalk",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxr8pb-fw3bb",
+      "createdAt": "2026-12-06T14:27:33.455Z",
+      "profileId": "east-gap",
+      "title": "东区帧缺口与局部重排（播报中段丢包）",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "gap",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxr91b-sm4wl",
+      "createdAt": "2026-12-06T14:27:33.887Z",
+      "profileId": "east-late-capture",
+      "title": "东区回采迟到：轮次先挂起，补采入库后再判定",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "pass",
+          "deliverable": true
+        }
+      ],
+      "deliverable": true
+    },
+    {
+      "id": "round-mxbxr9d2-wys9t",
+      "createdAt": "2026-12-06T14:27:34.311Z",
+      "profileId": "east-normal",
+      "title": "东区新盒 BX8 正常双路验证（stereo 分离回采）",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "pass",
+          "deliverable": true
+        }
+      ],
+      "deliverable": true
+    },
+    {
+      "id": "round-mxbxr9nn-7djnk",
+      "createdAt": "2026-12-06T14:27:34.691Z",
+      "profileId": "east-program-missing",
+      "title": "东区已受理播报段整段未送达",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "gap",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxr9yv-g53lq",
+      "createdAt": "2026-12-06T14:27:35.095Z",
+      "profileId": "east-restart-congestion",
+      "title": "东区通道重启 + 链路挤占：保播报节拍并安排重启后独立参考",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "pass",
+          "deliverable": true
+        }
+      ],
+      "deliverable": true
+    },
+    {
+      "id": "round-mxbxraar-78fjr",
+      "createdAt": "2026-12-06T14:27:35.523Z",
+      "profileId": "east-single",
+      "title": "东区仅单侧可核实（eR 输出断开）",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "single-side",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxrakz-9g0r7",
+      "createdAt": "2026-12-06T14:27:35.891Z",
+      "profileId": "east-swapped",
+      "title": "东区左右接线接反",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "swapped",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxravp-vg9az",
+      "createdAt": "2026-12-06T14:27:36.277Z",
+      "profileId": "east-timing-skew",
+      "title": "东区两路共同时间偏差超容差（eR 输出偏移 6 样本）",
+      "status": "completed",
+      "zoneOrder": [
+        "east"
+      ],
+      "categories": [
+        {
+          "zone": "east",
+          "category": "timing-deviation",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    },
+    {
+      "id": "round-mxbxrb62-ytbiw",
+      "createdAt": "2026-12-06T14:27:36.650Z",
+      "profileId": "west-legacy-pass",
+      "title": "西区老盒 BX5 + 单通道 c2：逐路探针并复用换盒前基线",
+      "status": "completed",
+      "zoneOrder": [
+        "west"
+      ],
+      "categories": [
+        {
+          "zone": "west",
+          "category": "pass-reused",
+          "deliverable": true
+        }
+      ],
+      "deliverable": true
+    },
+    {
+      "id": "round-mxbxrbld-fe623",
+      "createdAt": "2026-12-06T14:27:37.201Z",
+      "profileId": "west-mono-overlap",
+      "title": "西区旧单通道同快照叠加：歧义不可签",
+      "status": "completed",
+      "zoneOrder": [
+        "west"
+      ],
+      "categories": [
+        {
+          "zone": "west",
+          "category": "ambiguous",
+          "deliverable": false
+        }
+      ],
+      "deliverable": false
+    }
+  ]
+}

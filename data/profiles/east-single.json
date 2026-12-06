@@ -1,0 +1,22 @@
+{
+  "id": "east-single",
+  "title": "东区仅单侧可核实（eR 输出断开）",
+  "description": "eR 物理路径增益为 0：chirp→eL 唯一强匹配，ping→eR 无任何有效匹配，而传输链完整。期望 single-side，缺失路由 eR。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "single-dead",
+      "deadRoute": "eR",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1000, "jitterUs": 100, "seed": 104 },
+      "program": { "id": "east-program-1", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

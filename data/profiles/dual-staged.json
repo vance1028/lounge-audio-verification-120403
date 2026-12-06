@@ -1,0 +1,34 @@
+{
+  "id": "dual-staged",
+  "title": "值班台一轮：先开放西区（复用基线），再开放东区（新盒双路）",
+  "description": "zoneOrder=[west,east] 的顺序轮次：西区走老盒逐路探针+基线复用，东区走新盒 stereo 双路；演示一个区域先开放后再做另一区。两阶段均应可交付。",
+  "zoneOrder": ["west", "east"],
+  "timeScale": 1,
+  "zones": {
+    "west": {
+      "box": { "kind": "legacy-offset", "boot": "d2", "playoutDelaySamples": 16 },
+      "receiver": { "id": "c2", "mode": "mono", "boot": "c2", "clockWidthUs": 60 },
+      "wiring": "normal",
+      "reuse": ["west-baseline-LR"],
+      "acoustic": { "delaySamples": { "wL": 2, "wR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 600, "jitterUs": 80, "seed": 302 },
+      "program": { "id": "west-program-1", "clip": "ann-2" },
+      "references": [
+        { "id": "west-probe-L", "clip": "m-wL", "route": "wL" },
+        { "id": "west-probe-R", "clip": "m-wR", "route": "wR" }
+      ]
+    },
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1500, "jitterUs": 150, "reorder": true, "reorderWindowMs": 6, "seed": 109 },
+      "program": { "id": "east-program-1", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

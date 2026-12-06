@@ -1,0 +1,37 @@
+{
+  "kind": "capture-session",
+  "zone": "east",
+  "receiver": {
+    "id": "r4",
+    "mode": "stereo-separated",
+    "boot": "r4"
+  },
+  "receivedTaps": 324,
+  "placements": 2592,
+  "decodeErrors": 0,
+  "timelineSamples": 2392,
+  "originBenchUs": 97211509959,
+  "tracks": [
+    {
+      "id": "eL",
+      "file": "capture-east-eL.wav",
+      "wavPath": "/workspace/var/bench/rounds/round-mxbxr8et-qw19y/capture-east-eL.wav",
+      "rms": 938.59,
+      "frameAt": [
+        97211509949,
+        97211509969
+      ]
+    },
+    {
+      "id": "eR",
+      "file": "capture-east-eR.wav",
+      "wavPath": "/workspace/var/bench/rounds/round-mxbxr8et-qw19y/capture-east-eR.wav",
+      "rms": 898.1,
+      "frameAt": [
+        97211509949,
+        97211509969
+      ]
+    }
+  ],
+  "finalizedAtIso": "2026-12-06T14:27:33.434Z"
+}

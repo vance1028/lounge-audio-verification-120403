@@ -1,0 +1,21 @@
+{
+  "id": "east-swapped",
+  "title": "东区左右接线接反",
+  "description": "盒端 clock-map 仍按计划报告 eL/eR，物理接线矩阵把两路互换；实收相关峰呈交叉强匹配。期望 swapped，不可交付并给出整改动作。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "swapped",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1200, "jitterUs": 120, "seed": 102 },
+      "program": { "id": "east-program-1", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

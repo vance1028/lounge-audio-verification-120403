@@ -10,3 +10,9 @@ coverage/
 __pycache__/
 *.py[cod]
 .DS_Store
+.git
+node_modules
+coverage
+var/
+runs/
+/tmp/

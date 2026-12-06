@@ -1,0 +1,24 @@
+{
+  "id": "east-gap",
+  "title": "东区帧缺口与局部重排（播报中段丢包）",
+  "description": "参考流局部重排不阻塞播报；播报流中间 10 个 RTP 帧被链路丢弃，盒端以静音缺口保持节拍并记录 seq 缺口，回采覆盖分析定位空洞。期望 gap。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": {
+        "delayUs": 1200, "jitterUs": 120, "reorder": true, "reorderWindowMs": 6, "seed": 105,
+        "drop": { "target": "program", "middlePackets": 10 }
+      },
+      "program": { "id": "east-program-gap", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

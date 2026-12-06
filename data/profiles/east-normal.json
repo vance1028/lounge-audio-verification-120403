@@ -1,0 +1,21 @@
+{
+  "id": "east-normal",
+  "title": "东区新盒 BX8 正常双路验证（stereo 分离回采）",
+  "description": "候选新控制盒 rtp-map(boot b7)，eL/eR 双参考同时发送，stereo-separated 接收机 r4 同时隔离；客语播报段在程序窗内实送。期望 pass / 可交付。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1500, "jitterUs": 150, "reorder": true, "reorderWindowMs": 6, "seed": 101 },
+      "program": { "id": "east-program-1", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

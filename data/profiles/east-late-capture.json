@@ -1,0 +1,22 @@
+{
+  "id": "east-late-capture",
+  "title": "东区回采迟到：轮次先挂起，补采入库后再判定",
+  "description": "运行时以 lateCapture 方式挂起分析（回采产物已落盘但本轮不定稿）；随后用 ingest 对 round 目录中的 WAV 补做诊断，应得到 pass。用于演示迟到回采的定位与补析流程。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "lateCapture": true,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1000, "jitterUs": 100, "seed": 110 },
+      "program": { "id": "east-program-1", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

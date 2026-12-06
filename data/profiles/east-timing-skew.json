@@ -1,0 +1,24 @@
+{
+  "id": "east-timing-skew",
+  "title": "东区两路共同时间偏差超容差（eR 输出偏移 6 样本）",
+  "description": "接线映射正确、匹配唯一，但 eR 盒端输出相对 eL 有 6 样本（750us）固定偏移，超过 ±500us 容差。期望 timing-deviation，并给出偏差区间。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": {
+        "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16,
+        "routeSkewSamples": { "eL": 0, "eR": 6 }
+      },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 1000, "jitterUs": 80, "seed": 108 },
+      "program": { "id": "east-program-1", "clip": "ann-1" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

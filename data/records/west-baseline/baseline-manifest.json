@@ -1,0 +1,53 @@
+{
+  "id": "west-baseline-LR",
+  "kind": "baseline-pair",
+  "zone": "west",
+  "title": "西区 BX5(legacy-offset,d2) + 单通道校准麦 c2：换盒前左右逐路接线原始记录",
+  "createdAt": "2026-05-18T10:00:00.000Z",
+  "provenance": "台架交付前验收；本次更换的是东区 BX8，西区设备与接线未变动",
+  "devices": {
+    "box": {
+      "id": "BX5",
+      "mode": "legacy-offset",
+      "boot": "d2"
+    },
+    "receiver": {
+      "id": "c2",
+      "mode": "mono",
+      "boot": "c2"
+    }
+  },
+  "labels": [
+    "wL",
+    "wR"
+  ],
+  "methodology": "mono 回采端每次只开放一路参考探针；盒端采样日志给出该 route 本机起点，DSP 唯一峰确认实送",
+  "records": [
+    {
+      "route": "wL",
+      "clipId": "m-wL",
+      "clipSeed": 11,
+      "capture": "west-wL-probe.wav",
+      "expectedLag": 20,
+      "match": {
+        "lag": 20,
+        "score": 0.9999,
+        "unique": true
+      }
+    },
+    {
+      "route": "wR",
+      "clipId": "m-wR",
+      "clipSeed": 23,
+      "capture": "west-wR-probe.wav",
+      "expectedLag": 21,
+      "match": {
+        "lag": 21,
+        "score": 1,
+        "unique": true
+      }
+    }
+  ],
+  "conclusion": "pass",
+  "reusableFor": "west 区在 BX5/d2 与 c2 不变、标签不变前提下的左右接线归属证明；不含东区换盒后验收事实"
+}

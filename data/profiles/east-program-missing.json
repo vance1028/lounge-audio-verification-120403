@@ -1,0 +1,21 @@
+{
+  "id": "east-program-missing",
+  "title": "东区已受理播报段整段未送达",
+  "description": "链路把播报流全部丢弃：发送端与 UDP 接入均无报错，盒端从未收到该 SSRC，回采中无播报匹配。回执不能证明送达。期望 gap 且 acceptance 不可交付。",
+  "zoneOrder": ["east"],
+  "timeScale": 1,
+  "zones": {
+    "east": {
+      "box": { "kind": "rtp-map", "boot": "b7", "mapWidthUs": 4, "playoutDelaySamples": 16 },
+      "receiver": { "id": "r4", "mode": "stereo-separated", "boot": "r4", "clockWidthUs": 20 },
+      "wiring": "normal",
+      "acoustic": { "delaySamples": { "eL": 2, "eR": 2 }, "noiseAmp": 1 },
+      "link": { "delayUs": 800, "jitterUs": 80, "seed": 106, "drop": { "target": "program", "all": true } },
+      "program": { "id": "east-program-committed", "clip": "ann-3" },
+      "references": [
+        { "id": "east-ref-L", "clip": "chirp", "route": "eL", "group": "pair" },
+        { "id": "east-ref-R", "clip": "ping", "route": "eR", "group": "pair" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"kind":"clock-map","boot":"b7","ssrc":850886826,"sampleAt":352,"elapsedUsec":[97214004092,97214004096],"outputRoute":"eL"}
+{"kind":"clock-map","boot":"b7","ssrc":884442064,"sampleAt":352,"elapsedUsec":[97214004092,97214004096],"outputRoute":"eR"}
+{"kind":"clock-map","boot":"b7","ssrc":2338169684,"sampleAt":896,"elapsedUsec":[97214072092,97214072096],"outputRoute":"eL"}
+{"kind":"clock-map","boot":"b7","ssrc":2338169684,"sampleAt":896,"elapsedUsec":[97214072092,97214072096],"outputRoute":"eR"}

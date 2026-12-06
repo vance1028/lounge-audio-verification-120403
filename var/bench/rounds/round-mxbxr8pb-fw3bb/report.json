@@ -1,0 +1,1341 @@
+{
+  "id": "round-mxbxr8pb-fw3bb",
+  "createdAt": "2026-12-06T14:27:33.455Z",
+  "profileId": "east-gap",
+  "title": "东区帧缺口与局部重排（播报中段丢包）",
+  "description": "参考流局部重排不阻塞播报；播报流中间 10 个 RTP 帧被链路丢弃，盒端以静音缺口保持节拍并记录 seq 缺口，回采覆盖分析定位空洞。期望 gap。",
+  "status": "completed",
+  "timeScale": 1,
+  "zoneOrder": [
+    "east"
+  ],
+  "phases": [
+    {
+      "zone": "east",
+      "phaseIndex": 0,
+      "title": "east 服务区",
+      "status": "completed",
+      "captureState": "complete",
+      "manifest": {
+        "outputs": [
+          "eL",
+          "eR"
+        ],
+        "neighbors": [
+          "west"
+        ],
+        "calMic": {
+          "mode": "stereo-separated",
+          "boot": "r4"
+        },
+        "radiator": {
+          "id": "BX8",
+          "mode": "rtp-map",
+          "boot": "b7"
+        }
+      },
+      "wiring": "normal",
+      "schedule": {
+        "zone": "east",
+        "testWindow": [
+          44,
+          154
+        ],
+        "programWindow": [
+          112,
+          205
+        ],
+        "events": [
+          {
+            "kind": "reference",
+            "id": "east-ref-L",
+            "zone": "east",
+            "clipId": "chirp",
+            "route": "eL",
+            "group": "pair",
+            "startMs": 44,
+            "endMs": 50,
+            "window": [
+              44,
+              154
+            ],
+            "receiverMode": "stereo-separated",
+            "simultaneous": true,
+            "committed": false
+          },
+          {
+            "kind": "reference",
+            "id": "east-ref-R",
+            "zone": "east",
+            "clipId": "ping",
+            "route": "eR",
+            "group": "pair",
+            "startMs": 44,
+            "endMs": 50,
+            "window": [
+              44,
+              154
+            ],
+            "receiverMode": "stereo-separated",
+            "simultaneous": true,
+            "committed": false
+          },
+          {
+            "kind": "program",
+            "id": "east-program-gap",
+            "zone": "east",
+            "clipId": "ann-1",
+            "route": null,
+            "startMs": 112,
+            "endMs": 187,
+            "window": [
+              112,
+              205
+            ],
+            "committed": true
+          }
+        ],
+        "decisions": {
+          "zone": "east",
+          "receiverMode": "stereo-separated",
+          "preservedBeats": [
+            {
+              "id": "east-program-gap",
+              "clipId": "ann-1",
+              "startMs": 112,
+              "endMs": 187,
+              "window": [
+                112,
+                205
+              ],
+              "reason": "已受理的真实播报段，窗口内节拍优先于参考测试"
+            }
+          ],
+          "scheduledReferences": [
+            {
+              "refId": "east-ref-L",
+              "clipId": "chirp",
+              "route": "eL",
+              "group": "pair",
+              "startMs": 44,
+              "endMs": 50,
+              "isolation": "simultaneous-isolated"
+            },
+            {
+              "refId": "east-ref-R",
+              "clipId": "ping",
+              "route": "eR",
+              "group": "pair",
+              "startMs": 44,
+              "endMs": 50,
+              "isolation": "simultaneous-isolated"
+            }
+          ],
+          "reusedWitnesses": [],
+          "deferredReferences": [],
+          "avoidedOverlaps": [],
+          "outageAvoidance": [],
+          "notes": []
+        }
+      },
+      "decisionLines": [
+        "保住播报节拍 east-program-gap：112–187ms（窗口 112–205ms）优先送出",
+        "安排参考 east-ref-L（chirp→eL）@44ms，隔离方式 simultaneous-isolated",
+        "安排参考 east-ref-R（ping→eR）@44ms，隔离方式 simultaneous-isolated"
+      ],
+      "timing": {
+        "timeScale": 1,
+        "timelineSamples": 2392,
+        "originBenchUs": 97211885647,
+        "restart": null,
+        "congestion": null
+      },
+      "endpoints": {
+        "boxRtp": 58422,
+        "captureTap": 49477,
+        "link": 45874,
+        "clockMap": 40931
+      },
+      "transport": {
+        "link": {
+          "received": 174,
+          "forwarded": 164,
+          "dropped": 10,
+          "delayed": 164,
+          "reordered": 55,
+          "congestionHits": 0
+        },
+        "linkCfg": {
+          "delayUs": 1200,
+          "jitterUs": 120,
+          "lossRate": 0,
+          "seed": 105,
+          "dropKeys": [
+            "3092451143:70",
+            "3092451143:71",
+            "3092451143:72",
+            "3092451143:73",
+            "3092451143:74",
+            "3092451143:75",
+            "3092451143:76",
+            "3092451143:77",
+            "3092451143:78",
+            "3092451143:79"
+          ],
+          "reorder": {
+            "enabled": true,
+            "windowMs": 6,
+            "rule": "seq-mod3-late"
+          },
+          "congestion": null,
+          "timeScale": 1
+        },
+        "receipts": [
+          {
+            "kind": "sender-accepted",
+            "at": "send",
+            "count": 174,
+            "note": "发送端已把 RTP 交本机 UDP 栈"
+          },
+          {
+            "kind": "link-forwarded",
+            "at": "network",
+            "count": 164,
+            "dropped": 10,
+            "note": "链路代理转发/丢弃统计"
+          },
+          {
+            "kind": "box-received",
+            "at": "box",
+            "count": 164,
+            "decodeErrors": 0,
+            "note": "控制盒收到 RTP（接入无报错仅代表传输）"
+          },
+          {
+            "kind": "box-rendered-taps",
+            "at": "box-output",
+            "count": 324,
+            "note": "盒端渲染并发出输出抽头"
+          },
+          {
+            "kind": "capture-finalized",
+            "at": "capture",
+            "count": 324,
+            "note": "回采端完成 WAV 落盘"
+          }
+        ],
+        "streams": [
+          {
+            "streamId": "b7:850886826",
+            "eventId": "east-ref-L",
+            "kind": "reference",
+            "clipId": "chirp",
+            "boot": "b7",
+            "ssrc": 850886826,
+            "routes": [
+              "eL"
+            ],
+            "tracker": {
+              "seen": 12,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 3,
+              "maxReorderDistance": 3,
+              "arrivalGaps": [
+                {
+                  "afterSeq": 1,
+                  "missing": 1,
+                  "atSeq": 3
+                },
+                {
+                  "afterSeq": 2,
+                  "missing": 3,
+                  "atSeq": 6
+                },
+                {
+                  "afterSeq": 5,
+                  "missing": 3,
+                  "atSeq": 9
+                },
+                {
+                  "afterSeq": 8,
+                  "missing": 2,
+                  "atSeq": 11
+                }
+              ],
+              "arrivalReordered": 3
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          },
+          {
+            "streamId": "b7:884442064",
+            "eventId": "east-ref-R",
+            "kind": "reference",
+            "clipId": "ping",
+            "boot": "b7",
+            "ssrc": 884442064,
+            "routes": [
+              "eR"
+            ],
+            "tracker": {
+              "seen": 12,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 3,
+              "maxReorderDistance": 3,
+              "arrivalGaps": [
+                {
+                  "afterSeq": 1,
+                  "missing": 1,
+                  "atSeq": 3
+                },
+                {
+                  "afterSeq": 2,
+                  "missing": 3,
+                  "atSeq": 6
+                },
+                {
+                  "afterSeq": 5,
+                  "missing": 3,
+                  "atSeq": 9
+                },
+                {
+                  "afterSeq": 8,
+                  "missing": 2,
+                  "atSeq": 11
+                }
+              ],
+              "arrivalReordered": 3
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          },
+          {
+            "streamId": "b7:3092451143",
+            "eventId": "east-program-gap",
+            "kind": "program",
+            "clipId": "ann-1",
+            "boot": "b7",
+            "ssrc": 3092451143,
+            "routes": [
+              "eL",
+              "eR"
+            ],
+            "tracker": {
+              "seen": 140,
+              "gaps": [
+                {
+                  "afterSeq": null,
+                  "missing": 10,
+                  "via": "reassembly-gap-fill"
+                }
+              ],
+              "gapFrames": 10,
+              "duplicates": 0,
+              "reordered": 44,
+              "maxReorderDistance": 6,
+              "arrivalGaps": [
+                {
+                  "afterSeq": 1,
+                  "missing": 1,
+                  "atSeq": 3
+                },
+                {
+                  "afterSeq": 4,
+                  "missing": 1,
+                  "atSeq": 6
+                },
+                {
+                  "afterSeq": 2,
+                  "missing": 6,
+                  "atSeq": 9
+                },
+                {
+                  "afterSeq": 5,
+                  "missing": 4,
+                  "atSeq": 10
+                },
+                {
+                  "afterSeq": 10,
+                  "missing": 1,
+                  "atSeq": 12
+                },
+                {
+                  "afterSeq": 8,
+                  "missing": 4,
+                  "atSeq": 13
+                },
+                {
+                  "afterSeq": 13,
+                  "missing": 1,
+                  "atSeq": 15
+                },
+                {
+                  "afterSeq": 11,
+                  "missing": 4,
+                  "atSeq": 16
+                },
+                {
+                  "afterSeq": 16,
+                  "missing": 1,
+                  "atSeq": 18
+                },
+                {
+                  "afterSeq": 14,
+                  "missing": 6,
+                  "atSeq": 21
+                },
+                {
+                  "afterSeq": 17,
+                  "missing": 4,
+                  "atSeq": 22
+                },
+                {
+                  "afterSeq": 22,
+                  "missing": 1,
+                  "atSeq": 24
+                },
+                {
+                  "afterSeq": 20,
+                  "missing": 6,
+                  "atSeq": 27
+                },
+                {
+                  "afterSeq": 23,
+                  "missing": 6,
+                  "atSeq": 30
+                },
+                {
+                  "afterSeq": 26,
+                  "missing": 6,
+                  "atSeq": 33
+                },
+                {
+                  "afterSeq": 29,
+                  "missing": 4,
+                  "atSeq": 34
+                },
+                {
+                  "afterSeq": 34,
+                  "missing": 1,
+                  "atSeq": 36
+                },
+                {
+                  "afterSeq": 32,
+                  "missing": 4,
+                  "atSeq": 37
+                },
+                {
+                  "afterSeq": 37,
+                  "missing": 1,
+                  "atSeq": 39
+                },
+                {
+                  "afterSeq": 35,
+                  "missing": 6,
+                  "atSeq": 42
+                },
+                {
+                  "afterSeq": 38,
+                  "missing": 4,
+                  "atSeq": 43
+                },
+                {
+                  "afterSeq": 43,
+                  "missing": 1,
+                  "atSeq": 45
+                },
+                {
+                  "afterSeq": 41,
+                  "missing": 6,
+                  "atSeq": 48
+                },
+                {
+                  "afterSeq": 44,
+                  "missing": 6,
+                  "atSeq": 51
+                },
+                {
+                  "afterSeq": 47,
+                  "missing": 6,
+                  "atSeq": 54
+                },
+                {
+                  "afterSeq": 50,
+                  "missing": 4,
+                  "atSeq": 55
+                },
+                {
+                  "afterSeq": 55,
+                  "missing": 1,
+                  "atSeq": 57
+                },
+                {
+                  "afterSeq": 53,
+                  "missing": 4,
+                  "atSeq": 58
+                },
+                {
+                  "afterSeq": 58,
+                  "missing": 1,
+                  "atSeq": 60
+                },
+                {
+                  "afterSeq": 56,
+                  "missing": 6,
+                  "atSeq": 63
+                },
+                {
+                  "afterSeq": 59,
+                  "missing": 6,
+                  "atSeq": 66
+                },
+                {
+                  "afterSeq": 62,
+                  "missing": 6,
+                  "atSeq": 69
+                },
+                {
+                  "afterSeq": 65,
+                  "missing": 2,
+                  "atSeq": 68
+                },
+                {
+                  "afterSeq": 68,
+                  "missing": 12,
+                  "atSeq": 81
+                },
+                {
+                  "afterSeq": 82,
+                  "missing": 1,
+                  "atSeq": 84
+                },
+                {
+                  "afterSeq": 80,
+                  "missing": 6,
+                  "atSeq": 87
+                },
+                {
+                  "afterSeq": 83,
+                  "missing": 6,
+                  "atSeq": 90
+                },
+                {
+                  "afterSeq": 86,
+                  "missing": 4,
+                  "atSeq": 91
+                },
+                {
+                  "afterSeq": 91,
+                  "missing": 1,
+                  "atSeq": 93
+                },
+                {
+                  "afterSeq": 89,
+                  "missing": 4,
+                  "atSeq": 94
+                },
+                {
+                  "afterSeq": 94,
+                  "missing": 1,
+                  "atSeq": 96
+                },
+                {
+                  "afterSeq": 92,
+                  "missing": 6,
+                  "atSeq": 99
+                },
+                {
+                  "afterSeq": 95,
+                  "missing": 4,
+                  "atSeq": 100
+                },
+                {
+                  "afterSeq": 100,
+                  "missing": 1,
+                  "atSeq": 102
+                },
+                {
+                  "afterSeq": 98,
+                  "missing": 6,
+                  "atSeq": 105
+                },
+                {
+                  "afterSeq": 101,
+                  "missing": 6,
+                  "atSeq": 108
+                },
+                {
+                  "afterSeq": 104,
+                  "missing": 4,
+                  "atSeq": 109
+                },
+                {
+                  "afterSeq": 109,
+                  "missing": 1,
+                  "atSeq": 111
+                },
+                {
+                  "afterSeq": 107,
+                  "missing": 6,
+                  "atSeq": 114
+                },
+                {
+                  "afterSeq": 110,
+                  "missing": 6,
+                  "atSeq": 117
+                },
+                {
+                  "afterSeq": 113,
+                  "missing": 6,
+                  "atSeq": 120
+                },
+                {
+                  "afterSeq": 116,
+                  "missing": 6,
+                  "atSeq": 123
+                },
+                {
+                  "afterSeq": 119,
+                  "missing": 4,
+                  "atSeq": 124
+                },
+                {
+                  "afterSeq": 124,
+                  "missing": 1,
+                  "atSeq": 126
+                },
+                {
+                  "afterSeq": 122,
+                  "missing": 4,
+                  "atSeq": 127
+                },
+                {
+                  "afterSeq": 127,
+                  "missing": 1,
+                  "atSeq": 129
+                },
+                {
+                  "afterSeq": 125,
+                  "missing": 4,
+                  "atSeq": 130
+                },
+                {
+                  "afterSeq": 130,
+                  "missing": 1,
+                  "atSeq": 132
+                },
+                {
+                  "afterSeq": 128,
+                  "missing": 4,
+                  "atSeq": 133
+                },
+                {
+                  "afterSeq": 133,
+                  "missing": 1,
+                  "atSeq": 135
+                },
+                {
+                  "afterSeq": 131,
+                  "missing": 6,
+                  "atSeq": 138
+                },
+                {
+                  "afterSeq": 134,
+                  "missing": 6,
+                  "atSeq": 141
+                },
+                {
+                  "afterSeq": 137,
+                  "missing": 6,
+                  "atSeq": 144
+                },
+                {
+                  "afterSeq": 140,
+                  "missing": 6,
+                  "atSeq": 147
+                },
+                {
+                  "afterSeq": 143,
+                  "missing": 2,
+                  "atSeq": 146
+                },
+                {
+                  "afterSeq": 146,
+                  "missing": 2,
+                  "atSeq": 149
+                }
+              ],
+              "arrivalReordered": 44
+            },
+            "late": 0,
+            "gapOutputFrames": 10
+          }
+        ]
+      },
+      "clock": {
+        "basis": "rtp-map",
+        "maps": [
+          {
+            "kind": "clock-map",
+            "boot": "b7",
+            "ssrc": 850886826,
+            "sampleAt": 352,
+            "elapsedUsec": [
+              97211931645,
+              97211931649
+            ],
+            "outputRoute": "eL"
+          },
+          {
+            "kind": "clock-map",
+            "boot": "b7",
+            "ssrc": 884442064,
+            "sampleAt": 352,
+            "elapsedUsec": [
+              97211931645,
+              97211931649
+            ],
+            "outputRoute": "eR"
+          },
+          {
+            "kind": "clock-map",
+            "boot": "b7",
+            "ssrc": 3092451143,
+            "sampleAt": 896,
+            "elapsedUsec": [
+              97211999645,
+              97211999649
+            ],
+            "outputRoute": "eL"
+          },
+          {
+            "kind": "clock-map",
+            "boot": "b7",
+            "ssrc": 3092451143,
+            "sampleAt": 896,
+            "elapsedUsec": [
+              97211999645,
+              97211999649
+            ],
+            "outputRoute": "eR"
+          }
+        ],
+        "mapsReceivedOverUdp": 4,
+        "legacyOrigins": [],
+        "legacyLogPath": "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/legacy-samples-east.jsonl",
+        "rtpLogPath": "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/rtp-east.jsonl",
+        "epochs": [
+          {
+            "boot": "b7",
+            "source": "clock-map",
+            "mapCount": 4,
+            "sampleAtRange": [
+              352,
+              896
+            ],
+            "intervalUs": [
+              97211931645,
+              97211999649
+            ],
+            "widthUs": 4,
+            "trust": "trusted",
+            "routes": [
+              "eL",
+              "eR"
+            ]
+          },
+          {
+            "boot": "capture:eL",
+            "source": "capture-frameAt",
+            "intervalUs": [
+              97211885637,
+              97211885657
+            ],
+            "widthUs": 20,
+            "trust": "trusted",
+            "trackId": "eL"
+          },
+          {
+            "boot": "capture:eR",
+            "source": "capture-frameAt",
+            "intervalUs": [
+              97211885637,
+              97211885657
+            ],
+            "widthUs": 20,
+            "trust": "trusted",
+            "trackId": "eR"
+          }
+        ],
+        "gate": {
+          "passed": true,
+          "commonTimeUsable": true,
+          "maxWidthUs": 20
+        },
+        "note": null
+      },
+      "capture": {
+        "kind": "capture-session",
+        "zone": "east",
+        "receiver": {
+          "id": "r4",
+          "mode": "stereo-separated",
+          "boot": "r4"
+        },
+        "receivedTaps": 324,
+        "placements": 1296,
+        "decodeErrors": 0,
+        "timelineSamples": 2392,
+        "originBenchUs": 97211885647,
+        "tracks": [
+          {
+            "id": "eL",
+            "file": "capture-east-eL.wav",
+            "wavPath": "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/capture-east-eL.wav",
+            "rms": 705.24,
+            "frameAt": [
+              97211885637,
+              97211885657
+            ]
+          },
+          {
+            "id": "eR",
+            "file": "capture-east-eR.wav",
+            "wavPath": "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/capture-east-eR.wav",
+            "rms": 638.02,
+            "frameAt": [
+              97211885637,
+              97211885657
+            ]
+          }
+        ],
+        "finalizedAtIso": "2026-12-06T14:27:33.808Z"
+      },
+      "deviceEvents": [
+        {
+          "type": "stream-open",
+          "boot": "b7",
+          "ssrc": 850886826,
+          "routes": [
+            "eL"
+          ]
+        },
+        {
+          "type": "clock-map",
+          "boot": "b7",
+          "ssrc": 850886826,
+          "route": "eL",
+          "sampleAt": 352,
+          "elapsedUsec": [
+            97211931645,
+            97211931649
+          ]
+        },
+        {
+          "type": "stream-open",
+          "boot": "b7",
+          "ssrc": 884442064,
+          "routes": [
+            "eR"
+          ]
+        },
+        {
+          "type": "clock-map",
+          "boot": "b7",
+          "ssrc": 884442064,
+          "route": "eR",
+          "sampleAt": 352,
+          "elapsedUsec": [
+            97211931645,
+            97211931649
+          ]
+        },
+        {
+          "type": "stream-open",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "routes": [
+            "eL",
+            "eR"
+          ]
+        },
+        {
+          "type": "clock-map",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "route": "eL",
+          "sampleAt": 896,
+          "elapsedUsec": [
+            97211999645,
+            97211999649
+          ]
+        },
+        {
+          "type": "clock-map",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "route": "eR",
+          "sampleAt": 896,
+          "elapsedUsec": [
+            97211999645,
+            97211999649
+          ]
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1176
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1180
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1184
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1188
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1192
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1196
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1200
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1204
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1208
+        },
+        {
+          "type": "output-gap",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "atUnwrappedTs": 1212
+        },
+        {
+          "type": "stream-settle",
+          "boot": "b7",
+          "ssrc": 3092451143,
+          "emittedFrames": 140,
+          "late": 0
+        }
+      ],
+      "artifacts": [
+        "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/capture-east-eL.wav",
+        "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/capture-east-eR.wav",
+        "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/capture-east.json",
+        "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/clock-maps.jsonl",
+        "/workspace/var/bench/rounds/round-mxbxr8pb-fw3bb/rtp-east.jsonl"
+      ],
+      "reuseCoverage": [],
+      "pairDiagnosis": {
+        "zone": "east",
+        "category": "gap",
+        "classification": "gap",
+        "deliverable": false,
+        "summary": "east 区存在帧缺口或播报段未实送，传输回执不能证明送达",
+        "findings": [
+          {
+            "code": "RTP_GAP",
+            "severity": "critical",
+            "message": "east-program-gap: 序列缺口 10 帧（seqnull+10）",
+            "evidence": [
+              {
+                "afterSeq": null,
+                "missing": 10,
+                "via": "reassembly-gap-fill"
+              }
+            ]
+          },
+          {
+            "code": "PROGRAM_PARTIAL_HOLE",
+            "severity": "major",
+            "message": "播报段 east-program-gap 整体可匹配但存在 4 个缺失块（[{\"startSample\":280,\"endSample\":288},{\"startSample\":288,\"endSample\":296},{\"startSample\":296,\"endSample\":304},{\"startSample\":312,\"endSample\":320}]）",
+            "evidence": [
+              {
+                "startSample": 280,
+                "endSample": 288
+              },
+              {
+                "startSample": 288,
+                "endSample": 296
+              },
+              {
+                "startSample": 296,
+                "endSample": 304
+              },
+              {
+                "startSample": 312,
+                "endSample": 320
+              }
+            ]
+          }
+        ],
+        "actions": [],
+        "matches": [
+          {
+            "markerId": "east-ref-L",
+            "clipId": "chirp",
+            "intendedRoute": "eL",
+            "group": "pair",
+            "startMs": 44,
+            "tracks": {
+              "eL": {
+                "lag": 370,
+                "score": 0.993,
+                "gain": 1,
+                "unique": true,
+                "verdict": "unique",
+                "margin": 0.631,
+                "secondScore": 0.361
+              },
+              "eR": {
+                "lag": 405,
+                "score": 0.374,
+                "gain": 0.1231,
+                "unique": false,
+                "verdict": "none",
+                "margin": 0.014,
+                "secondScore": 0.361
+              }
+            }
+          },
+          {
+            "markerId": "east-ref-R",
+            "clipId": "ping",
+            "intendedRoute": "eR",
+            "group": "pair",
+            "startMs": 44,
+            "tracks": {
+              "eL": {
+                "lag": 1205,
+                "score": 0.481,
+                "gain": 0.3549,
+                "unique": false,
+                "verdict": "weak",
+                "margin": 0.008,
+                "secondScore": 0.473
+              },
+              "eR": {
+                "lag": 370,
+                "score": 0.986,
+                "gain": 1,
+                "unique": true,
+                "verdict": "unique",
+                "margin": 0.239,
+                "secondScore": 0.747
+              }
+            }
+          }
+        ],
+        "mapping": {},
+        "mixMatrix": {
+          "eL": {
+            "sources": [
+              "chirp",
+              "ping"
+            ],
+            "routes": [
+              "eL",
+              "eR"
+            ],
+            "lags": [
+              370,
+              370
+            ],
+            "coefficients": [
+              1,
+              0
+            ],
+            "residualRatio": 0.8393
+          },
+          "eR": {
+            "sources": [
+              "chirp",
+              "ping"
+            ],
+            "routes": [
+              "eL",
+              "eR"
+            ],
+            "lags": [
+              370,
+              370
+            ],
+            "coefficients": [
+              0,
+              1
+            ],
+            "residualRatio": 0.9277
+          }
+        },
+        "missingRoute": null,
+        "ambiguousReasons": [
+          "序列缺口 10 帧（seqnull+10）"
+        ],
+        "deviation": {
+          "estimateSamples": 0,
+          "estimateUs": 0,
+          "intervalUs": [
+            -20,
+            20
+          ],
+          "mapIntervalUs": [
+            -4,
+            4
+          ],
+          "perRoute": [
+            {
+              "route": "eL",
+              "trackId": "eL",
+              "lag": 370,
+              "score": 0.9925563549941422,
+              "pathDelaySamples": 18,
+              "delayIntervalUs": [
+                2240,
+                2260
+              ],
+              "frameAt": [
+                97211885637,
+                97211885657
+              ]
+            },
+            {
+              "route": "eR",
+              "trackId": "eR",
+              "lag": 370,
+              "score": 0.9859005379595615,
+              "pathDelaySamples": 18,
+              "delayIntervalUs": [
+                2240,
+                2260
+              ],
+              "frameAt": [
+                97211885637,
+                97211885657
+              ]
+            }
+          ],
+          "withinTolerance": true
+        },
+        "clockGate": {
+          "passed": true,
+          "commonTimeUsable": true,
+          "maxWidthUs": 20
+        },
+        "clock": {
+          "basis": "rtp-map",
+          "epochs": [
+            {
+              "boot": "b7",
+              "source": "clock-map",
+              "mapCount": 4,
+              "sampleAtRange": [
+                352,
+                896
+              ],
+              "intervalUs": [
+                97211931645,
+                97211999649
+              ],
+              "widthUs": 4,
+              "trust": "trusted",
+              "routes": [
+                "eL",
+                "eR"
+              ]
+            },
+            {
+              "boot": "capture:eL",
+              "source": "capture-frameAt",
+              "intervalUs": [
+                97211885637,
+                97211885657
+              ],
+              "widthUs": 20,
+              "trust": "trusted",
+              "trackId": "eL"
+            },
+            {
+              "boot": "capture:eR",
+              "source": "capture-frameAt",
+              "intervalUs": [
+                97211885637,
+                97211885657
+              ],
+              "widthUs": 20,
+              "trust": "trusted",
+              "trackId": "eR"
+            }
+          ],
+          "maxWidthUs": 20,
+          "commonTimeUsable": true,
+          "mapCount": 4,
+          "note": null
+        },
+        "gaps": [
+          {
+            "streamId": "b7:3092451143",
+            "eventId": "east-program-gap",
+            "boot": "b7",
+            "ssrc": 3092451143,
+            "route": "eL",
+            "gapFrames": 10,
+            "gaps": [
+              {
+                "afterSeq": null,
+                "missing": 10,
+                "via": "reassembly-gap-fill"
+              }
+            ],
+            "detail": "序列缺口 10 帧（seqnull+10）"
+          }
+        ],
+        "programChecks": [
+          {
+            "eventId": "east-program-gap",
+            "clipId": "ann-1",
+            "startMs": 112,
+            "endMs": 187,
+            "perTrack": [
+              {
+                "trackId": "eL",
+                "lag": 914,
+                "score": 0.998,
+                "gain": 0.9968,
+                "unique": true,
+                "verdict": "unique"
+              },
+              {
+                "trackId": "eR",
+                "lag": 914,
+                "score": 0.998,
+                "gain": 0.9968,
+                "unique": true,
+                "verdict": "unique"
+              }
+            ],
+            "best": {
+              "trackId": "eL",
+              "lag": 914,
+              "score": 0.998,
+              "gain": 0.9968,
+              "unique": true,
+              "verdict": "unique"
+            },
+            "delivered": true,
+            "coverage": {
+              "coverage": 0.947,
+              "missingChunks": [
+                {
+                  "startSample": 280,
+                  "endSample": 288
+                },
+                {
+                  "startSample": 288,
+                  "endSample": 296
+                },
+                {
+                  "startSample": 296,
+                  "endSample": 304
+                },
+                {
+                  "startSample": 312,
+                  "endSample": 320
+                }
+              ]
+            }
+          }
+        ],
+        "evidenceGate": {
+          "realCapture": true,
+          "transportReceiptsOnly": false,
+          "note": "结论仅基于回采音频匹配与时钟记录；sender/box 回执只证明传输被受理"
+        },
+        "reuse": []
+      }
+    }
+  ],
+  "decision": {
+    "preservedBeats": [
+      {
+        "id": "east-program-gap",
+        "clipId": "ann-1",
+        "startMs": 112,
+        "endMs": 187,
+        "window": [
+          112,
+          205
+        ],
+        "reason": "已受理的真实播报段，窗口内节拍优先于参考测试",
+        "zone": "east"
+      }
+    ],
+    "scheduledReferences": [
+      {
+        "refId": "east-ref-L",
+        "clipId": "chirp",
+        "route": "eL",
+        "group": "pair",
+        "startMs": 44,
+        "endMs": 50,
+        "isolation": "simultaneous-isolated",
+        "zone": "east"
+      },
+      {
+        "refId": "east-ref-R",
+        "clipId": "ping",
+        "route": "eR",
+        "group": "pair",
+        "startMs": 44,
+        "endMs": 50,
+        "isolation": "simultaneous-isolated",
+        "zone": "east"
+      }
+    ],
+    "reusedWitnesses": [],
+    "deferredReferences": [],
+    "lines": [
+      "[east] 保住播报节拍 east-program-gap：112–187ms（窗口 112–205ms）优先送出",
+      "[east] 安排参考 east-ref-L（chirp→eL）@44ms，隔离方式 simultaneous-isolated",
+      "[east] 安排参考 east-ref-R（ping→eR）@44ms，隔离方式 simultaneous-isolated"
+    ]
+  },
+  "acceptance": {
+    "deliverable": false,
+    "basis": []
+  }
+}

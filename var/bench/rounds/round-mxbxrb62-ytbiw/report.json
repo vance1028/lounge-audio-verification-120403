@@ -1,0 +1,698 @@
+{
+  "id": "round-mxbxrb62-ytbiw",
+  "createdAt": "2026-12-06T14:27:36.650Z",
+  "profileId": "west-legacy-pass",
+  "title": "西区老盒 BX5 + 单通道 c2：逐路探针并复用换盒前基线",
+  "description": "西区设备未随东区换盒变动：mono 回采把 wL/wR 参考拆成两个分时独立探针（130ms 与 146ms），老盒只给采样日志本机起点；接线归属由 data/records/west-baseline 的合格原始见证证明，本轮新鲜回采佐证片段到达。期望 pass-reused / 可交付。",
+  "status": "completed",
+  "timeScale": 1,
+  "zoneOrder": [
+    "west"
+  ],
+  "phases": [
+    {
+      "zone": "west",
+      "phaseIndex": 0,
+      "title": "west 服务区",
+      "status": "completed",
+      "captureState": "complete",
+      "manifest": {
+        "outputs": [
+          "wL",
+          "wR"
+        ],
+        "neighbors": [
+          "east"
+        ],
+        "calMic": {
+          "mode": "mono",
+          "boot": "c2"
+        },
+        "radiator": {
+          "id": "BX5",
+          "mode": "legacy-offset",
+          "boot": "d2"
+        }
+      },
+      "wiring": "normal",
+      "schedule": {
+        "zone": "west",
+        "testWindow": [
+          130,
+          220
+        ],
+        "programWindow": [
+          40,
+          140
+        ],
+        "events": [
+          {
+            "kind": "program",
+            "id": "west-program-1",
+            "zone": "west",
+            "clipId": "ann-2",
+            "route": null,
+            "startMs": 40,
+            "endMs": 115,
+            "window": [
+              40,
+              140
+            ],
+            "committed": true
+          },
+          {
+            "kind": "reference",
+            "id": "west-probe-L",
+            "zone": "west",
+            "clipId": "m-wL",
+            "route": "wL",
+            "group": null,
+            "startMs": 130,
+            "endMs": 142,
+            "window": [
+              130,
+              220
+            ],
+            "receiverMode": "mono",
+            "simultaneous": false,
+            "committed": false
+          },
+          {
+            "kind": "reference",
+            "id": "west-probe-R",
+            "zone": "west",
+            "clipId": "m-wR",
+            "route": "wR",
+            "group": null,
+            "startMs": 150,
+            "endMs": 162,
+            "window": [
+              130,
+              220
+            ],
+            "receiverMode": "mono",
+            "simultaneous": false,
+            "committed": false
+          }
+        ],
+        "decisions": {
+          "zone": "west",
+          "receiverMode": "mono",
+          "preservedBeats": [
+            {
+              "id": "west-program-1",
+              "clipId": "ann-2",
+              "startMs": 40,
+              "endMs": 115,
+              "window": [
+                40,
+                140
+              ],
+              "reason": "已受理的真实播报段，窗口内节拍优先于参考测试"
+            }
+          ],
+          "scheduledReferences": [
+            {
+              "refId": "west-probe-L",
+              "clipId": "m-wL",
+              "route": "wL",
+              "group": null,
+              "startMs": 130,
+              "endMs": 142,
+              "isolation": "route-sequential"
+            },
+            {
+              "refId": "west-probe-R",
+              "clipId": "m-wR",
+              "route": "wR",
+              "group": null,
+              "startMs": 150,
+              "endMs": 162,
+              "isolation": "route-sequential"
+            }
+          ],
+          "reusedWitnesses": [],
+          "deferredReferences": [],
+          "avoidedOverlaps": [],
+          "outageAvoidance": [],
+          "notes": []
+        }
+      },
+      "decisionLines": [
+        "保住播报节拍 west-program-1：40–115ms（窗口 40–140ms）优先送出",
+        "安排参考 west-probe-L（m-wL→wL）@130ms，隔离方式 route-sequential",
+        "安排参考 west-probe-R（m-wR→wR）@150ms，隔离方式 route-sequential"
+      ],
+      "timing": {
+        "timeScale": 1,
+        "timelineSamples": 2656,
+        "originBenchUs": 97215082959,
+        "restart": null,
+        "congestion": null
+      },
+      "endpoints": {
+        "boxRtp": 49134,
+        "captureTap": 36936,
+        "link": 55905,
+        "clockMap": 39532
+      },
+      "transport": {
+        "link": {
+          "received": 198,
+          "forwarded": 198,
+          "dropped": 0,
+          "delayed": 198,
+          "reordered": 0,
+          "congestionHits": 0
+        },
+        "linkCfg": {
+          "delayUs": 600,
+          "jitterUs": 80,
+          "lossRate": 0,
+          "seed": 301,
+          "dropKeys": [],
+          "reorder": {
+            "enabled": false
+          },
+          "congestion": null,
+          "timeScale": 1
+        },
+        "receipts": [
+          {
+            "kind": "sender-accepted",
+            "at": "send",
+            "count": 198,
+            "note": "发送端已把 RTP 交本机 UDP 栈"
+          },
+          {
+            "kind": "link-forwarded",
+            "at": "network",
+            "count": 198,
+            "dropped": 0,
+            "note": "链路代理转发/丢弃统计"
+          },
+          {
+            "kind": "box-received",
+            "at": "box",
+            "count": 198,
+            "decodeErrors": 0,
+            "note": "控制盒收到 RTP（接入无报错仅代表传输）"
+          },
+          {
+            "kind": "box-rendered-taps",
+            "at": "box-output",
+            "count": 348,
+            "note": "盒端渲染并发出输出抽头"
+          },
+          {
+            "kind": "capture-finalized",
+            "at": "capture",
+            "count": 348,
+            "note": "回采端完成 WAV 落盘"
+          }
+        ],
+        "streams": [
+          {
+            "streamId": "d2:1827638772",
+            "eventId": "west-program-1",
+            "kind": "program",
+            "clipId": "ann-2",
+            "boot": "d2",
+            "ssrc": 1827638772,
+            "routes": [
+              "wL",
+              "wR"
+            ],
+            "tracker": {
+              "seen": 150,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 0,
+              "maxReorderDistance": 0,
+              "arrivalGaps": [],
+              "arrivalReordered": 0
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          },
+          {
+            "streamId": "d2:1125305661",
+            "eventId": "west-probe-L",
+            "kind": "reference",
+            "clipId": "m-wL",
+            "boot": "d2",
+            "ssrc": 1125305661,
+            "routes": [
+              "wL"
+            ],
+            "tracker": {
+              "seen": 24,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 0,
+              "maxReorderDistance": 0,
+              "arrivalGaps": [],
+              "arrivalReordered": 0
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          },
+          {
+            "streamId": "d2:1158860899",
+            "eventId": "west-probe-R",
+            "kind": "reference",
+            "clipId": "m-wR",
+            "boot": "d2",
+            "ssrc": 1158860899,
+            "routes": [
+              "wR"
+            ],
+            "tracker": {
+              "seen": 24,
+              "gaps": [],
+              "gapFrames": 0,
+              "duplicates": 0,
+              "reordered": 0,
+              "maxReorderDistance": 0,
+              "arrivalGaps": [],
+              "arrivalReordered": 0
+            },
+            "late": 0,
+            "gapOutputFrames": 0
+          }
+        ]
+      },
+      "clock": {
+        "basis": "legacy-log",
+        "maps": [],
+        "mapsReceivedOverUdp": 0,
+        "legacyOrigins": [
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wL",
+            "ssrc": 1827638772,
+            "localSample": 0,
+            "sampleAt": 320
+          },
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wR",
+            "ssrc": 1827638772,
+            "localSample": 0,
+            "sampleAt": 320
+          },
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wL",
+            "ssrc": 1125305661,
+            "localSample": 0,
+            "sampleAt": 1040
+          },
+          {
+            "type": "origin",
+            "boot": "d2",
+            "route": "wR",
+            "ssrc": 1158860899,
+            "localSample": 0,
+            "sampleAt": 1200
+          }
+        ],
+        "legacyLogPath": "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/legacy-samples-west.jsonl",
+        "rtpLogPath": "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/rtp-west.jsonl",
+        "epochs": [
+          {
+            "boot": "capture:mono",
+            "source": "capture-frameAt",
+            "intervalUs": [
+              97215082929,
+              97215082989
+            ],
+            "widthUs": 60,
+            "trust": "trusted",
+            "trackId": "mono"
+          }
+        ],
+        "gate": {
+          "passed": false,
+          "commonTimeUsable": false,
+          "maxWidthUs": 60
+        },
+        "note": "老设备无网络时钟映射，仅有采样日志本机起点"
+      },
+      "capture": {
+        "kind": "capture-session",
+        "zone": "west",
+        "receiver": {
+          "id": "c2",
+          "mode": "mono",
+          "boot": "c2"
+        },
+        "receivedTaps": 348,
+        "placements": 1392,
+        "decodeErrors": 0,
+        "timelineSamples": 2656,
+        "originBenchUs": 97215082959,
+        "tracks": [
+          {
+            "id": "mono",
+            "file": "capture-west-mono.wav",
+            "wavPath": "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/capture-west-mono.wav",
+            "rms": 1508.54,
+            "frameAt": [
+              97215082929,
+              97215082989
+            ]
+          }
+        ],
+        "finalizedAtIso": "2026-12-06T14:27:37.188Z"
+      },
+      "deviceEvents": [
+        {
+          "type": "stream-open",
+          "boot": "d2",
+          "ssrc": 1827638772,
+          "routes": [
+            "wL",
+            "wR"
+          ]
+        },
+        {
+          "type": "stream-open",
+          "boot": "d2",
+          "ssrc": 1125305661,
+          "routes": [
+            "wL"
+          ]
+        },
+        {
+          "type": "stream-open",
+          "boot": "d2",
+          "ssrc": 1158860899,
+          "routes": [
+            "wR"
+          ]
+        },
+        {
+          "type": "stream-settle",
+          "boot": "d2",
+          "ssrc": 1158860899,
+          "emittedFrames": 24,
+          "late": 0
+        }
+      ],
+      "artifacts": [
+        "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/capture-west-mono.wav",
+        "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/capture-west.json",
+        "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/legacy-samples-west.jsonl",
+        "/workspace/var/bench/rounds/round-mxbxrb62-ytbiw/rtp-west.jsonl"
+      ],
+      "reuseCoverage": [
+        {
+          "witnessId": "west-baseline-LR",
+          "valid": true,
+          "reason": null,
+          "coversRoutes": [
+            "wL",
+            "wR"
+          ]
+        }
+      ],
+      "pairDiagnosis": {
+        "zone": "west",
+        "category": "pass-reused",
+        "classification": "normal",
+        "deliverable": true,
+        "summary": "west 区本轮逐路佐证与有效原始见证一致，换盒未影响该区，可交付（复用见证）",
+        "findings": [
+          {
+            "code": "REUSE_BASELINE",
+            "severity": "info",
+            "message": "接线归属由有效原始见证 west-baseline-LR 证明，本轮逐路探针新鲜佐证片段到达"
+          }
+        ],
+        "actions": [],
+        "matches": [
+          {
+            "markerId": "west-probe-L",
+            "clipId": "m-wL",
+            "intendedRoute": "wL",
+            "group": null,
+            "startMs": 130,
+            "tracks": {
+              "mono": {
+                "lag": 1058,
+                "score": 1,
+                "gain": 1,
+                "unique": true,
+                "verdict": "unique",
+                "margin": 0.231,
+                "secondScore": 0.769
+              }
+            }
+          },
+          {
+            "markerId": "west-probe-R",
+            "clipId": "m-wR",
+            "intendedRoute": "wR",
+            "group": null,
+            "startMs": 150,
+            "tracks": {
+              "mono": {
+                "lag": 1218,
+                "score": 1,
+                "gain": 1,
+                "unique": true,
+                "verdict": "unique",
+                "margin": 0.272,
+                "secondScore": 0.727
+              }
+            }
+          }
+        ],
+        "mapping": {
+          "west-probe-L": {
+            "clipId": "m-wL",
+            "intendedRoute": "wL",
+            "perTrack": {
+              "mono": {
+                "lag": 1058,
+                "score": 1,
+                "gain": 1,
+                "unique": true
+              }
+            },
+            "primaryTrack": "mono"
+          },
+          "west-probe-R": {
+            "clipId": "m-wR",
+            "intendedRoute": "wR",
+            "perTrack": {
+              "mono": {
+                "lag": 1218,
+                "score": 1,
+                "gain": 1,
+                "unique": true
+              }
+            },
+            "primaryTrack": "mono"
+          }
+        },
+        "mixMatrix": {
+          "mono": {
+            "sources": [
+              "m-wL",
+              "m-wR"
+            ],
+            "routes": [
+              "wL",
+              "wR"
+            ],
+            "lags": [
+              1058,
+              1218
+            ],
+            "coefficients": [
+              1,
+              1
+            ],
+            "residualRatio": 0.718
+          }
+        },
+        "missingRoute": null,
+        "ambiguousReasons": [],
+        "deviation": {
+          "estimateSamples": 0,
+          "estimateUs": 0,
+          "intervalUs": [
+            -60,
+            60
+          ],
+          "mapIntervalUs": null,
+          "perRoute": [
+            {
+              "route": "wL",
+              "trackId": "mono",
+              "lag": 1058,
+              "score": 0.9999129152477564,
+              "pathDelaySamples": 18,
+              "delayIntervalUs": [
+                2220,
+                2280
+              ],
+              "frameAt": [
+                97215082929,
+                97215082989
+              ]
+            },
+            {
+              "route": "wR",
+              "trackId": "mono",
+              "lag": 1218,
+              "score": 0.9999936087359103,
+              "pathDelaySamples": 18,
+              "delayIntervalUs": [
+                2220,
+                2280
+              ],
+              "frameAt": [
+                97215082929,
+                97215082989
+              ]
+            }
+          ],
+          "withinTolerance": true
+        },
+        "clockGate": {
+          "passed": false,
+          "commonTimeUsable": false,
+          "maxWidthUs": 60
+        },
+        "clock": {
+          "basis": "legacy-log",
+          "epochs": [
+            {
+              "boot": "capture:mono",
+              "source": "capture-frameAt",
+              "intervalUs": [
+                97215082929,
+                97215082989
+              ],
+              "widthUs": 60,
+              "trust": "trusted",
+              "trackId": "mono"
+            }
+          ],
+          "maxWidthUs": 60,
+          "commonTimeUsable": false,
+          "mapCount": 0,
+          "note": "老设备无网络时钟映射，仅有采样日志本机起点"
+        },
+        "gaps": [],
+        "programChecks": [
+          {
+            "eventId": "west-program-1",
+            "clipId": "ann-2",
+            "startMs": 40,
+            "endMs": 115,
+            "perTrack": [
+              {
+                "trackId": "mono",
+                "lag": 338,
+                "score": 1,
+                "gain": 2,
+                "unique": true,
+                "verdict": "unique"
+              }
+            ],
+            "best": {
+              "trackId": "mono",
+              "lag": 338,
+              "score": 1,
+              "gain": 2,
+              "unique": true,
+              "verdict": "unique"
+            },
+            "delivered": true,
+            "coverage": {
+              "coverage": 1,
+              "missingChunks": []
+            }
+          }
+        ],
+        "evidenceGate": {
+          "realCapture": true,
+          "transportReceiptsOnly": false,
+          "note": "结论仅基于回采音频匹配与时钟记录；sender/box 回执只证明传输被受理"
+        },
+        "reuse": [
+          {
+            "witnessId": "west-baseline-LR",
+            "valid": true,
+            "reason": null,
+            "coversRoutes": [
+              "wL",
+              "wR"
+            ],
+            "granted": true
+          }
+        ]
+      }
+    }
+  ],
+  "decision": {
+    "preservedBeats": [
+      {
+        "id": "west-program-1",
+        "clipId": "ann-2",
+        "startMs": 40,
+        "endMs": 115,
+        "window": [
+          40,
+          140
+        ],
+        "reason": "已受理的真实播报段，窗口内节拍优先于参考测试",
+        "zone": "west"
+      }
+    ],
+    "scheduledReferences": [
+      {
+        "refId": "west-probe-L",
+        "clipId": "m-wL",
+        "route": "wL",
+        "group": null,
+        "startMs": 130,
+        "endMs": 142,
+        "isolation": "route-sequential",
+        "zone": "west"
+      },
+      {
+        "refId": "west-probe-R",
+        "clipId": "m-wR",
+        "route": "wR",
+        "group": null,
+        "startMs": 150,
+        "endMs": 162,
+        "isolation": "route-sequential",
+        "zone": "west"
+      }
+    ],
+    "reusedWitnesses": [],
+    "deferredReferences": [],
+    "lines": [
+      "[west] 保住播报节拍 west-program-1：40–115ms（窗口 40–140ms）优先送出",
+      "[west] 安排参考 west-probe-L（m-wL→wL）@130ms，隔离方式 route-sequential",
+      "[west] 安排参考 west-probe-R（m-wR→wR）@150ms，隔离方式 route-sequential"
+    ]
+  },
+  "acceptance": {
+    "deliverable": true,
+    "basis": [
+      "west: pass-reused（west 区本轮逐路佐证与有效原始见证一致，换盒未影响该区，可交付（复用见证））"
+    ]
+  }
+}

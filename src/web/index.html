@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酒廊音频接线与分区交付 · 值班台</title>
+<style>
+  :root {
+    --bg:#0f1420; --panel:#182032; --panel2:#1f2a42; --line:#2c3a58;
+    --txt:#e8edf7; --muted:#93a1bd; --accent:#5eb1ff; --ok:#38d39f;
+    --warn:#f5b452; --bad:#ff6b6b; --purple:#b78bff; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; background:var(--bg); color:var(--txt); font-size:14px; }
+  header { padding:14px 22px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; flex-wrap:wrap; background:linear-gradient(120deg,#16203a,#101725); }
+  header h1 { font-size:18px; margin:0; font-weight:700; letter-spacing:.5px; }
+  header .sub { color:var(--muted); font-size:12px; }
+  .pill { font-size:12px; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--panel); }
+  .pill.ok { color:var(--ok); border-color:#1f6b52; }
+  main { display:grid; grid-template-columns:380px 1fr; gap:16px; padding:16px 22px 40px; align-items:start; }
+  @media (max-width:1100px){ main { grid-template-columns:1fr; } }
+  .col { display:flex; flex-direction:column; gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card h2 { font-size:14px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  .card h2::before { content:""; width:4px; height:14px; border-radius:2px; background:var(--accent); }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  select, input[type=text], input[type=number] { width:100%; background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; }
+  button { cursor:pointer; border:1px solid #34507e; background:#22345a; color:var(--txt); border-radius:8px; padding:9px 14px; font-size:13px; transition:.15s; }
+  button:hover { border-color:var(--accent); background:#2a4374; }
+  button.primary { background:linear-gradient(120deg,#2f7fe0,#3f9bff); border-color:#3f9bff; font-weight:700; }
+  button.ghost { background:transparent; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .zonebox { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--panel2); }
+  .zonebox .zid { font-weight:700; font-size:14px; }
+  .zonebox .meta { color:var(--muted); font-size:12px; margin:3px 0 8px; line-height:1.6; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #eventlog { font-family:var(--mono); font-size:11.5px; max-height:230px; overflow:auto; background:#0c1220; border:1px solid var(--line); border-radius:8px; padding:8px 10px; line-height:1.7; }
+  #eventlog .ev { color:var(--muted); white-space:pre-wrap; word-break:break-all; }
+  #eventlog .ev b { color:var(--accent); }
+  .report-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .badge { font-size:12px; font-weight:700; padding:3px 12px; border-radius:999px; letter-spacing:.5px; }
+  .b-pass,.b-pass-reused { background:rgba(56,211,159,.15); color:var(--ok); border:1px solid #1f6b52; }
+  .b-swapped { background:rgba(255,107,107,.16); color:var(--bad); border:1px solid #7a2f2f; }
+  .b-crosstalk,.b-timing-deviation { background:rgba(245,180,82,.16); color:var(--warn); border:1px solid #7a5a24; }
+  .b-single-side,.b-ambiguous,.b-clock-insufficient,.b-inconclusive-receiver,.b-gap,.b-awaiting-capture,.b-partial { background:rgba(183,139,255,.14); color:var(--purple); border:1px solid #553d80; }
+  .verdict-banner { border-radius:10px; padding:10px 14px; margin:8px 0 12px; font-weight:600; line-height:1.6; }
+  .verdict-banner.yes { background:rgba(56,211,159,.1); border:1px solid #1f6b52; color:var(--ok); }
+  .verdict-banner.no { background:rgba(255,107,107,.08); border:1px solid #6e3333; color:#ffb0b0; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:6px 0; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code,.mono { font-family:var(--mono); font-size:12px; color:#cfe0ff; }
+  .finding { border-left:3px solid var(--warn); background:rgba(245,180,82,.07); padding:7px 10px; border-radius:0 8px 8px 0; margin:6px 0; font-size:12.5px; line-height:1.6; }
+  .finding.critical { border-color:var(--bad); background:rgba(255,107,107,.07); }
+  .finding.info { border-color:var(--ok); background:rgba(56,211,159,.06); }
+  .actions li { margin:3px 0; line-height:1.6; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:11.5px; padding:3px 9px; border-radius:999px; background:var(--panel2); border:1px solid var(--line); color:#cdd8f0; }
+  .chip.good { border-color:#1f6b52; color:var(--ok); }
+  .rcitem { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:6px 0; font-size:12.5px; line-height:1.6; background:var(--panel2); }
+  .rcitem .scope { display:inline-block; font-size:11px; color:var(--bg); background:var(--warn); border-radius:4px; padding:1px 7px; margin-right:6px; font-weight:700; }
+  .roundlist button { display:block; width:100%; text-align:left; margin-bottom:6px; background:var(--panel2); font-weight:400; }
+  .roundlist .meta { color:var(--muted); font-size:11.5px; margin-top:2px; }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:var(--accent); font-size:13px; }
+  .muted { color:var(--muted); }
+  .ok-text { color:var(--ok); } .bad-text { color:var(--bad); } .warn-text { color:var(--warn); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:900px){ .two { grid-template-columns:1fr; } }
+  .spin { display:inline-block; width:12px; height:12px; border:2px solid #ffffff44; border-top-color:#fff; border-radius:50%; animation:sp 1s linear infinite; vertical-align:-2px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎧 酒廊音频接线与分区交付 · 值班台</h1>
+  <span class="sub">本地 Node.js 台架 · 发送端 / 回采端 / 候选控制盒互相独立 · 设备与音频均为合成，仅用于台架</span>
+  <span style="flex:1"></span>
+  <span id="health" class="pill">连接中…</span>
+  <span class="pill" id="clock"></span>
+</header>
+
+<main>
+  <div class="col">
+    <section class="card">
+      <h2>当前设备连线（开轮依据）</h2>
+      <div id="topology"><span class="muted">加载设备资料…</span></div>
+      <div class="row" style="margin-top:8px">
+        <button id="saveState" class="ghost">保存连线/接收机状态</button>
+        <span id="saveHint" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>开始一轮真实网络与音频检查</h2>
+      <label>场景剖面（或用当前连线即时生成）</label>
+      <select id="profileSelect"></select>
+      <label>即时轮次的区域开放顺序</label>
+      <select id="zoneOrder">
+        <option value="west,east">先西区（复用基线）→ 再东区（新盒）</option>
+        <option value="east,west">先东区 → 再西区</option>
+        <option value="east">仅东区</option>
+        <option value="west">仅西区</option>
+      </select>
+      <div class="grid2">
+        <div>
+          <label>时间压缩倍率（测试可填 0.05）</label>
+          <input id="timeScale" type="number" min="0.01" step="0.05" value="1">
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <label class="row" style="margin:0"><input type="checkbox" id="lateCapture"> 模拟回采迟到（挂起后补析）</label>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="startBtn" class="primary">▶ 开始检查轮次</button>
+        <span id="startHint" class="muted"></span>
+      </div>
+      <p class="muted" style="font-size:12px;line-height:1.7;margin-bottom:0">
+        流程：真实 UDP 环回（发送端→链路损伤→控制盒→回采端，盒端另端口回报 clock-map）。
+        传输回执不作为交付依据；只有回采音频的唯一匹配 + 一致时钟才签合格。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>实时事件</h2>
+      <div id="eventlog"></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card" id="reportCard">
+      <h2>轮次报告</h2>
+      <div id="report"><span class="muted">尚未选择轮次。开始一轮或从右侧历史中选择。</span></div>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>下一次查询：定位与重采</h2>
+        <div class="row">
+          <select id="qZone" style="flex:1"></select>
+          <select id="qChannel" style="flex:1"></select>
+          <button id="queryBtn">查询</button>
+        </div>
+        <div id="queryResult" style="margin-top:10px"><span class="muted">选择区域后查询：确切通道、时钟可信范围、可复用片段、尚需重新回采的部分。</span></div>
+      </section>
+
+      <section class="card">
+        <h2>历史轮次</h2>
+        <div id="roundList" class="roundlist"><span class="muted">加载中…</span></div>
+        <details>
+          <summary>种子原始记录分析（data/inputs.json + assets）</summary>
+          <div id="seedBox" class="muted" style="margin-top:8px">
+            <button id="seedBtn" class="ghost">加载种子事实</button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = async (p, opts) => {
+  const r = await fetch(p, opts);
+  const ct = r.headers.get('content-type') || '';
+  const data = ct.includes('json') ? await r.json() : await r.text();
+  if (!r.ok) throw new Error(typeof data === 'object' ? (data.error || r.status) : data);
+  return data;
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAT_LABEL = {
+  pass:['合格 · 可交付','b-pass'], 'pass-reused':['复用见证合格 · 可交付','b-pass-reused'],
+  swapped:['左右接反','b-swapped'], crosstalk:['双路串音','b-crosstalk'],
+  'single-side':['仅单侧可核实','b-single-side'], ambiguous:['多匹配/叠加 · 不可唯一签验','b-ambiguous'],
+  gap:['帧缺口/未送达','b-gap'], 'timing-deviation':['共同时间偏差超差','b-timing-deviation'],
+  'clock-insufficient':['时间参考不一致','b-clock-insufficient'],
+  'inconclusive-receiver':['单通道无法定位归属','b-inconclusive-receiver'],
+  'awaiting-capture':['等待迟到回采','b-awaiting-capture'],
+};
+const CHANNEL_BADGE = {
+  verified:['已核实','b-pass'], 'verified-partial':['本侧核实','b-single-side'],
+  'stale-receiver':['接收机已更换','b-awaiting-capture'], mislabelled:['标签错位','b-swapped'],
+  crosstalk:['串音','b-crosstalk'], 'no-evidence':['无实收证据','b-single-side'],
+  ambiguous:['多匹配歧义','b-ambiguous'], gap:['帧缺口','b-gap'],
+  'clock-limited':['时钟受限','b-clock-insufficient'], 'capture-late':['回采迟到','b-awaiting-capture'],
+  'timing-deviation':['时间偏差超差','b-timing-deviation'], unverified:['未验证','b-awaiting-capture'],
+};
+let topology = null, currentReport = null;
+
+function logEvent(e) {
+  const box = $('#eventlog');
+  const line = document.createElement('div');
+  line.className = 'ev';
+  const t = new Date().toLocaleTimeString('zh-CN', { hour12:false });
+  let body = '';
+  if (e.type === 'round-start') body = `<b>[${t}] 轮次开始</b> ${esc(e.profileId)} 区域 ${(e.zoneOrder||[]).join('→')}`;
+  else if (e.type === 'zone-start') body = `<b>[${t}] 开放区域</b> ${esc(e.zoneId)}`;
+  else if (e.type === 'agents-ready') body = `[${t}] 独立 Agent 就绪 ports=${JSON.stringify(e.endpoints)}`;
+  else if (e.type === 'box-restart') body = `[${t}] 控制盒重启 → boot ${esc(e.boot)} @${e.atMs}ms`;
+  else if (e.type === 'diagnosis') body = `<b>[${t}] 判定</b> ${esc(e.zoneId)}: ${esc(e.category)} deliverable=${e.deliverable}`;
+  else if (e.type === 'zone-done') body = `[${t}] 区域完成 ${esc(e.zoneId)} → ${esc(e.category)}`;
+  else if (e.type === 'round-done') body = `<b>[${t}] 轮次结束</b> ${esc(e.roundId)} status=${esc(e.status)} deliverable=${e.deliverable}`;
+  else if (e.type === 'capture-late') body = `[${t}] 回采迟到，轮次挂起待 ingest`;
+  else if (e.type === 'round-error') body = `<span class="bad-text">[${t}] 错误: ${esc(e.message)}</span>`;
+  else if (e.type === 'agent-log') body = `[${t}] ${esc(e.agent)}: ${esc(e.message)}`;
+  else body = `[${t}] ${esc(e.type)} ${esc(JSON.stringify(e).slice(0,160))}`;
+  line.innerHTML = body;
+  box.appendChild(line);
+  while (box.children.length > 300) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function loadTopology() {
+  topology = await api('/api/topology');
+  const st = topology.state;
+  $('#health').textContent = '服务正常 · ' + topology.manifest.zones.length + ' 个服务区';
+  $('#health').className = 'pill ok';
+  $('#topology').innerHTML = topology.manifest.zones.map(z => {
+    const rad = topology.manifest.radiators.find(r => r.zone === z.id) || {};
+    const wiring = st.wiring?.[z.id] ?? 'normal';
+    const recv = st.receivers?.[z.id] ?? z.calMic.boot;
+    return `<div class="zonebox" data-zone="${z.id}">
+      <div class="row"><span class="zid">${z.id} 服务区</span><span class="chip">输出 ${z.outputs.join(' / ')}</span></div>
+      <div class="meta">校准麦：${z.calMic.mode}（boot ${z.calMic.boot}）｜控制盒：${rad.id ?? '?'} · ${rad.mode}（boot ${rad.boot ?? '?'}）｜相邻区：${(z.neighbors||[]).join(',')}</div>
+      <div class="grid2">
+        <div>
+          <label>当前接线矩阵</label>
+          <select data-k="wiring">
+            ${['normal','swapped','crosstalk','single-dead'].map(v => `<option value="${v}" ${v===wiring?'selected':''}>${{normal:'正常',swapped:'左右接反',crosstalk:'双路串音','single-dead':'单侧断开'}[v]}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label>当前接收机 boot/编号</label>
+          <input type="text" data-k="receiver" value="${esc(recv)}">
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  $('#qZone').innerHTML = topology.manifest.zones.map(z => `<option value="${z.id}">${z.id}</option>`).join('');
+  syncChannelOptions();
+}
+function syncChannelOptions() {
+  const zid = $('#qZone').value;
+  const z = topology.manifest.zones.find(z => z.id === zid);
+  $('#qChannel').innerHTML = '<option value="">全部通道</option>' + z.outputs.map(o => `<option value="${o}">${o}</option>`).join('');
+}
+$('#qZone').addEventListener('change', syncChannelOptions);
+
+$('#saveState').addEventListener('click', async () => {
+  const wiring = {}, receivers = {};
+  document.querySelectorAll('.zonebox').forEach(box => {
+    const zid = box.dataset.zone;
+    wiring[zid] = box.querySelector('[data-k=wiring]').value;
+    receivers[zid] = box.querySelector('[data-k=receiver]').value.trim();
+  });
+  await api('/api/state', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ wiring, receivers }) });
+  $('#saveHint').textContent = '已保存，下一轮按此连线执行';
+  setTimeout(() => $('#saveHint').textContent = '', 3000);
+});
+
+async function loadProfiles() {
+  const profiles = await api('/api/profiles');
+  $('#profileSelect').innerHTML = '<option value="quick">即时：按值班台当前连线生成</option>' +
+    profiles.map(p => `<option value="${p.id}">${p.id} — ${esc(p.title)}</option>`).join('');
+}
+
+$('#startBtn').addEventListener('click', async () => {
+  const btn = $('#startBtn'); btn.disabled = true;
+  $('#startHint').innerHTML = '<span class="spin"></span> 已受理，运行中…';
+  try {
+    const profileId = $('#profileSelect').value;
+    const timeScale = Number($('#timeScale').value) || 1;
+    const lateCapture = $('#lateCapture').checked;
+    const body = profileId === 'quick'
+      ? { zoneOrder: $('#zoneOrder').value.split(','), timeScale, lateCapture }
+      : { profileId, timeScale, lateCapture };
+    const r = await api('/api/rounds', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body) });
+    logEvent({ type:'round-start', roundId:r.roundId, profileId:r.profileId, zoneOrder: body.zoneOrder ?? [] });
+    pollRound(r.roundId);
+  } catch (e) {
+    $('#startHint').textContent = '启动失败: ' + e.message;
+  } finally {
+    setTimeout(() => { btn.disabled = false; $('#startHint').textContent = ''; }, 800);
+  }
+});
+
+let pollTimer = null;
+function pollRound(roundId) {
+  clearInterval(pollTimer);
+  let tries = 0;
+  pollTimer = setInterval(async () => {
+    tries++;
+    try {
+      const r = await api('/api/rounds/' + encodeURIComponent(roundId));
+      if (['completed','awaiting-capture','partial','failed'].includes(r.status) || tries > 240) {
+        clearInterval(pollTimer);
+        renderReport(r); loadRounds();
+        if (r.status === 'awaiting-capture') {
+          $('#report').insertAdjacentHTML('beforeend', `<div class="verdict-banner no">回采迟到：轮次已挂起。可在 CLI 执行 <code>ingest ${r.id}</code> 或调用 <code>POST /api/rounds/${r.id}/ingest</code> 补析。</div>`);
+        }
+      }
+    } catch { /* keep polling */ }
+  }, 500);
+}
+
+async function loadRounds() {
+  const rounds = await api('/api/rounds');
+  $('#roundList').innerHTML = rounds.length ? rounds.map(r => {
+    const cats = (r.categories || []).map(c => `<span class="chip ${c.deliverable?'good':''}">${c.zone}:${c.category ?? '?'}</span>`).join(' ');
+    return `<button data-id="${r.id}">${r.id}<div class="meta">${esc(r.profileId)} · ${new Date(r.createdAt).toLocaleString('zh-CN',{hour12:false})}<br>${cats}</div></button>`;
+  }).join('') : '<span class="muted">暂无轮次</span>';
+  document.querySelectorAll('#roundList button[data-id]').forEach(b => b.addEventListener('click', () => loadReport(b.dataset.id)));
+}
+async function loadReport(id) { renderReport(await api('/api/rounds/' + encodeURIComponent(id))); }
+
+function renderReport(r) {
+  currentReport = r;
+  const overall = r.acceptance?.deliverable;
+  let html = `<div class="report-head"><strong class="mono">${esc(r.id)}</strong>
+    <span class="pill">${esc(r.profileId)}</span><span class="pill">${r.status}</span>
+    <span class="pill">${new Date(r.createdAt).toLocaleString('zh-CN',{hour12:false})}</span></div>`;
+  html += `<div class="verdict-banner ${overall?'yes':'no'}">${overall ? '✅ 本轮所有区域均有实收证据支持，<b>可标记为可交付</b>（交付依据为回采音频与时钟记录，而非传输回执）。' : '⛔ 本轮<b>不</b>满足唯一合格交付条件；按下列判定与行动处理后重跑。'}</div>`;
+  for (const p of r.phases ?? []) {
+    const d = p.pairDiagnosis;
+    const [label, cls] = CAT_LABEL[d?.category] ?? [d?.category ?? '分析中', 'b-awaiting-capture'];
+    html += `<div class="zonebox">
+      <div class="report-head"><span class="zid">${p.zone} 服务区</span>
+        <span class="badge ${cls}">${label}</span>
+        <span class="chip">连线 ${esc(p.wiring)}</span>
+        <span class="chip">接收机 ${esc(p.capture?.receiver?.id)} / ${esc(p.capture?.receiver?.mode)}</span>
+        <span class="chip">盒 ${esc(p.manifest?.radiator?.id)} / ${esc(p.clock?.basis)}</span>
+      </div>`;
+    if (d) {
+      html += `<div style="margin:6px 0">${esc(d.summary)}</div>`;
+      if (d.deviation) {
+        const dev = d.deviation;
+        html += `<table><tr><th>共同时间偏差</th><td>${dev.estimateSamples} 样本 / ${dev.estimateUs}µs；保守区间 <code>${JSON.stringify(dev.intervalUs)}µs</code>；容差 ±500µs；${dev.withinTolerance ? '<span class="ok-text">在容差内</span>' : '<span class="bad-text">超出容差</span>'}</td></tr></table>`;
+      }
+      if (d.matches) {
+        html += `<table><thead><tr><th>参考</th><th>应到</th><th>回采通道</th><th>lag</th><th>r</th><th>唯一</th></tr></thead><tbody>`;
+        for (const m of d.matches) for (const [tid, mm] of Object.entries(m.tracks)) {
+          html += `<tr><td>${esc(m.clipId)}</td><td>${esc(m.intendedRoute)}</td><td>${esc(tid)}</td><td>${mm.lag}</td><td>${Number(mm.score).toFixed(3)}</td><td>${mm.unique?'<span class="ok-text">是</span>':'<span class="warn-text">否</span>'}</td></tr>`;
+        }
+        html += `</tbody></table>`;
+      }
+      if (d.mixMatrix) {
+        html += `<details><summary>混合系数矩阵（串音量化）</summary><table><thead><tr><th>回采轨</th><th>源顺序</th><th>系数</th><th>残差</th></tr></thead><tbody>`;
+        for (const [tid, mm] of Object.entries(d.mixMatrix)) {
+          html += `<tr><td>${esc(tid)}</td><td>${mm.sources.map(esc).join(', ')}</td><td class="mono">${mm.coefficients.join(', ')}</td><td>${mm.residualRatio}</td></tr>`;
+        }
+        html += `</tbody></table></details>`;
+      }
+      for (const f of d.findings ?? []) {
+        html += `<div class="finding ${f.severity==='critical'?'critical':f.severity==='info'?'info':''}"><b>[${esc(f.code)} / ${esc(f.severity)}]</b> ${esc(f.message)}</div>`;
+      }
+      if ((d.actions||[]).length) html += `<ul class="actions">${d.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
+    } else {
+      html += `<div class="finding critical">回采证据尚未分析（迟到）。产物已落盘：${(p.artifacts||[]).map(a=>esc(a.split('/').pop())).join(', ')}</div>`;
+    }
+    html += `<details><summary>调度决策与证据链（${(p.decisionLines||[]).length} 条）</summary><ul>${(p.decisionLines||[]).map(l=>`<li class="muted">${esc(l)}</li>`).join('')}</ul>
+      <div class="muted" style="font-size:12px">传输回执（仅证明受理）：${(p.transport?.receipts||[]).map(x=>`${x.kind}=${x.count??''}`).join('；')}</div>
+      <div class="muted" style="font-size:12px;margin-top:4px">产物：${(p.artifacts||[]).map(a=>`<code>${esc(a.split('/').pop())}</code>`).join(' ')}</div></details>`;
+    html += `</div>`;
+  }
+  if (r.decision?.lines?.length) {
+    html += `<div class="card" style="background:var(--panel2)"><h2 style="margin-top:0">本轮保节拍 / 复用 / 推迟</h2><ul>${r.decision.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`;
+  }
+  $('#report').innerHTML = html;
+}
+
+$('#queryBtn').addEventListener('click', runQuery);
+async function runQuery() {
+  const zone = $('#qZone').value, channel = $('#qChannel').value;
+  $('#queryResult').innerHTML = '<span class="muted"><span class="spin"></span> 查询中…</span>';
+  const q = await api(`/api/query?zone=${encodeURIComponent(zone)}${channel?`&channel=${encodeURIComponent(channel)}`:''}`);
+  let html = `<div class="report-head"><strong>${esc(q.zone)} 区</strong><span class="chip">当前连线 ${esc(q.currentWiring)}</span><span class="chip">接收机 ${esc(q.currentReceiver)} / ${esc(q.receiverMode)}</span><span class="chip">最近轮次 ${esc(q.lastRoundId ?? '无')}</span></div>`;
+  html += `<table><thead><tr><th>确切通道</th><th>状态</th><th>说明</th></tr></thead><tbody>`;
+  for (const c of q.channels) {
+    const [clabel, ccls] = CHANNEL_BADGE[c.status] ?? [c.status, 'b-awaiting-capture'];
+    html += `<tr><td><code>${esc(c.channel)}</code></td><td><span class="badge ${ccls}" style="font-size:11px">${esc(clabel)}</span></td><td class="muted">${esc(c.detail)}</td></tr>`;
+  }
+  html += `</tbody></table>`;
+  html += `<label>时钟可信范围</label><div class="chips">${q.clockTrust.epochs.length ? q.clockTrust.epochs.map(e=>`<span class="chip ${e.trust==='trusted'?'good':''}">${esc(e.boot||e.trackId)} · ${esc(e.source)} · ${esc(e.trust)} · 宽${e.widthUs}µs${e.intervalUs?` · ${JSON.stringify(e.intervalUs)}`:''}</span>`).join('') : '<span class="muted">无</span>'}</div>`;
+  html += `<div class="muted" style="margin-top:6px">共同时间参考可用：${q.clockTrust.commonTimeUsable ? '<span class="ok-text">是</span>' : '<span class="bad-text">否</span>'}</div>`;
+  html += `<label>可复用测试片段 / 见证</label><div class="chips">${q.reusableClips.map(c=>`<span class="chip ${c.cleanWitness?'good':''}">${esc(c.clipId)}${c.cleanWitness?`（见证 r=${c.cleanWitness.score}@${c.cleanWitness.lag}）`:''}</span>`).join('')}</div>`;
+  html += `<div class="chips" style="margin-top:6px">${q.reusableWitnesses.map(w=>`<span class="chip">📎 ${esc(w.id)}</span>`).join('')}</div>`;
+  html += `<label>真正尚需重新回采 / 处理（${q.recaptureNeeded.length}）</label>`;
+  html = q.recaptureNeeded.length ? html + q.recaptureNeeded.map(r=>`<div class="rcitem"><span class="scope">${esc(r.scope)}</span><b>${esc(r.reason)}</b><div class="muted">行动：${esc(r.action)}</div></div>`).join('')
+    : html + `<div class="rcitem" style="border-color:#1f6b52">✅ 无必须重新回采的部分；现有实收证据可继续使用。</div>`;
+  html += `<label>值班建议</label><ul class="actions">${q.recommendedNext.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
+  $('#queryResult').innerHTML = html;
+}
+
+$('#seedBtn').addEventListener('click', async () => {
+  const s = await api('/api/seed');
+  $('#seedBox').innerHTML = `<div class="mono" style="font-size:11.5px;line-height:1.8">
+    b7 回绕 seq 65535→0（tsΔ=${s.rtp.wrapPair.tsDelta}）｜b8 重启重用 seq=0/ts=3 对齐 map｜v6 重排 ${s.rtp.reorder.arrivalSeqs.join(',')}｜SSRC ${s.rtp.interleavedSsrcs.ssrcs.join(',')}
+    <br>时钟区间：b7 ${s.clockMaps[0].widthUs}µs(${s.clockMaps[0].trust})；b8 ${s.clockMaps[1].widthUs}µs(${s.clockMaps[1].trust})
+    <br>音频：${s.audio.map(a=>`${a.sourceId} best lag=${a.best.lag} r=${a.best.score} unique=${a.best.unique}`).join('；')}
+  </div><ul style="margin-top:8px">${s.conclusions.map(c=>`<li class="muted" style="line-height:1.7">${esc(c)}</li>`).join('')}</ul>`;
+});
+
+// SSE
+const es = new EventSource('/api/events');
+es.onmessage = ev => { try { logEvent(JSON.parse(ev.data)); } catch {} };
+es.onerror = () => { /* browser retries */ };
+
+setInterval(() => { $('#clock').textContent = new Date().toLocaleTimeString('zh-CN',{hour12:false}); }, 1000);
+
+(async function init(){
+  try {
+    await loadTopology();
+    await loadProfiles();
+    await loadRounds();
+    const rounds = await api('/api/rounds');
+    if (rounds.length) await loadReport(rounds[0].id);
+    runQuery();
+  } catch (e) {
+    $('#health').textContent = '服务加载失败: ' + e.message;
+    $('#health').className = 'pill';
+  }
+})();
+</script>
+</body>
+</html>
